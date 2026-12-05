@@ -13,3 +13,6 @@ server/data/users.json
 .wbapp_*.genie
 check.txt
 resp.json
+
+# Wrangler 本地缓存
+.wrangler/
