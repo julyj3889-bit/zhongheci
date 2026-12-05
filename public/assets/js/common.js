@@ -119,7 +119,6 @@
         '<ul class="nav__menu" id="navMenu">' +
           '<li><a href="/index.html" data-page="index">首页</a></li>' +
           '<li><a href="/pages/intro.html" data-page="intro">中和瓷简介</a></li>' +
-          '<li><a href="/pages/knowledge.html" data-page="knowledge">知识图谱</a></li>' +
           '<li><a href="/pages/specimen.html" data-page="specimen">标本展示</a></li>' +
           '<li><a href="/pages/genes.html" data-page="genes">基因库</a></li>' +
           '<li><a href="/pages/agent.html" data-page="agent">智能体</a></li>' +

@@ -338,13 +338,12 @@ select#productSel{
   <!-- 第一行导航条：一级导航（所有页面常驻） -->
   <nav class="nav-row" id="navRow">
     <a data-page="home">首页</a>
-    <a data-page="stub" data-stub="中和瓷简介">中和瓷简介</a>
-    <a data-page="stub" data-stub="知识图谱">知识图谱</a>
-    <a data-page="stub" data-stub="标本展示">标本展示</a>
+    <a href="intro.html">中和瓷简介</a>
+    <a href="specimen.html">标本展示</a>
     <a data-page="library">基因库</a>
     <a data-page="agent" class="active">智能体</a>
     <a data-page="expo">体验馆</a>
-    <a data-page="stub" data-stub="创新坊">创新坊</a>
+    <a href="innovation.html">创新坊</a>
   </nav>
 </header>
 
@@ -353,14 +352,14 @@ select#productSel{
   <div class="home-hero">
     <div style="flex:1;min-width:280px;">
       <h2>中和窑古瓷纹样 · AI 文创设计智能体</h2>
-      <p>内置《纹样基因》知识库 29 条中和窑古瓷纹样（编号 / 名称 / 年代 / 纹样特征 / 寓意），元数据只读、纹样本体造型不可改动。</p>
+      <p>内置《纹样基因》知识库 24 条中和窑古瓷纹样（编号 / 名称 / 年代 / 纹样特征 / 寓意），元数据只读、纹样本体造型不可改动。</p>
       <p id="heroRule">纹样元数据只读；生成时纹样的演绎方式按当前站点规则执行。</p>
     </div>
   </div>
   <div class="home-cards">
     <div class="home-card" data-go="library">
       <h3>🧬 中和窑基因库</h3>
-      <p>29 条纹样基因网格，一行 4 卡片，单选模式。可搜索、切换视图、查看详情与加入基因。</p>
+      <p>24 条纹样基因网格，一行 4 卡片，单选模式。可搜索、切换视图、查看详情与加入基因。</p>
     </div>
     <div class="home-card" data-go="agent">
       <h3>✨ 中和窑智能体</h3>
@@ -437,7 +436,7 @@ select#productSel{
               <div>等待生成结果，输入提示词后点击生成</div>
             </div>
             <div id="resultLoading" class="loading-txt" hidden>
-              AI 正在把选中的纹样重新演绎成产品设计图，约需 30～90 秒，请稍候……
+              AI 正在把选中的纹样重新演绎成产品设计图，正常约 30～70 秒，请稍候……
             </div>
             <div id="resultMsg" class="result-msg" hidden></div>
             <div id="resultFill" hidden>
@@ -559,13 +558,11 @@ function escapeHtml(s){
 }
 function imgUrl(p){
   if(!p || !p.image) return "";
-  return p.image.startsWith("http") ? p.image : (API + "/" + p.image);
+  return p.image;
 }
 function thumbUrl(p){
   if(!p) return "";
-  const t = p.thumb || p.image;
-  if(!t) return "";
-  return t.startsWith("http") ? t : (API + "/" + t);
+  return p.thumb || p.image || "";
 }
 function catClass(c){
   return (c==="标本"||c==="效果图") ? "" : "purple";
@@ -601,7 +598,7 @@ async function postJSON(url, obj){
 
 /* ==================== 纹样库加载与渲染 ==================== */
 async function loadPatterns(){
-  const db = await getJSON("/api/patterns");
+  const db = await fetch("data/patterns.json").then(function(r){ return r.json(); });
   PATTERNS = db.patterns || [];
   if(db.defaultPrompt){
     DEFAULT_PROMPT = db.defaultPrompt;
@@ -870,7 +867,7 @@ function switchPage(name, stubName){
   });
   if(name === "stub") document.getElementById("stubTitle").textContent = stubName || "栏目";
 }
-document.querySelectorAll("#navRow a").forEach(a=>{
+document.querySelectorAll("#navRow a[data-page]").forEach(a=>{
   a.onclick = ()=>switchPage(a.dataset.page, a.dataset.stub);
 });
 
@@ -906,6 +903,19 @@ function showResultImage(image, timeMs, mode, checklist){
   document.getElementById("resultTime").textContent = new Date(timeMs||Date.now()).toLocaleString("zh-CN");
   const dl = document.getElementById("resultDownload");
   dl.href = image; dl.hidden = false;
+  // 下载一律走 fetch→blob：blob 同源后 download 属性必然生效，
+  // 绝不整页跳转到结果图/后端域名（跨域 download 属性会被浏览器忽略导致跳转）
+  dl.onclick = function(ev){
+    ev.preventDefault();
+    fetch(image, {mode:"cors"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(b=>{
+        const u = URL.createObjectURL(b);
+        const a = document.createElement("a");
+        a.href = u; a.download = "zhonghe-design-" + Date.now() + ".jpg";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(u), 4000);
+      }).catch(()=>{ window.open(image, "_blank", "noopener"); });
+  };
   const b = document.getElementById("resultMode");
   if(b){
     if(mode === "ai"){ b.textContent = "AI 重新演绎"; b.className = "mode-badge ai"; }
@@ -941,7 +951,15 @@ document.getElementById("genBtn").onclick = async function(){
   btn.disabled = true;
   resetResultArea();
   document.getElementById("resultPh").hidden = true;
-  document.getElementById("resultLoading").hidden = false;
+  const loadEl = document.getElementById("resultLoading");
+  loadEl.hidden = false;
+  const _t0 = Date.now();
+  const _timer = setInterval(function(){
+    if(loadEl.hidden){ clearInterval(_timer); return; }
+    const s = Math.round((Date.now()-_t0)/1000);
+    loadEl.textContent = "AI 正在把选中的纹样重新演绎成产品设计图，已等待 " + s +
+      " 秒…（正常约 30～70 秒；AI 通道繁忙时会自动转本地合成，最迟 75 秒内出图）";
+  }, 1000);
 
   try{
     const res = await postJSON("/api/generate", {
@@ -978,10 +996,12 @@ document.getElementById("genBtn").onclick = async function(){
     }
     throw new Error(t.error || "生成超时，请重试");
   }catch(err){
+    clearInterval(_timer);
     document.getElementById("resultLoading").hidden = true;
     document.getElementById("resultPh").hidden = false;
     toast("生成失败：" + err.message);
   }finally{
+    clearInterval(_timer);
     updateGenBtn();
   }
 };
