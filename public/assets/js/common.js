@@ -21,11 +21,11 @@
   var state = { token: null, user: null };
   var pendingRedirect = null;   // 登录后要跳转的受保护页面
 
-  // 受限页面（必须登录才能浏览）：知识图谱 / 标本展示 / 基因库 / 智能体 / 体验馆 / 创新坊
+  // 受限页面（必须登录才能浏览）：知识图谱 / 标本展示 / 基因库 / 智能体 / 创新坊
   // 公开版：清空受限清单 → 全站无门禁
   var RESTRICTED = PUBLIC_NO_GATE ? [] : [
     '/pages/knowledge.html', '/pages/specimen.html', '/pages/genes.html',
-    '/pages/agent.html', '/pages/experience.html', '/pages/innovation.html'
+    '/pages/agent.html', '/pages/innovation.html'
   ];
   function isRestrictedHref(href) {
     if (!href || PUBLIC_NO_GATE) return false;
@@ -122,7 +122,6 @@
           '<li><a href="/pages/specimen.html" data-page="specimen">标本展示</a></li>' +
           '<li><a href="/pages/genes.html" data-page="genes">基因库</a></li>' +
           '<li><a href="/pages/agent.html" data-page="agent">智能体</a></li>' +
-          '<li><a href="/pages/experience.html" data-page="experience">体验馆</a></li>' +
           '<li><a href="/pages/innovation.html" data-page="innovation">创新坊</a></li>' +
         '</ul>' +
       '</nav>';
