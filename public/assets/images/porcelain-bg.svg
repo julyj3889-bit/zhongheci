@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 中和瓷纹样背景（青花蓝白）程序化生成 · 透明底，深色由 CSS 遮罩叠加 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- 单个瓷纹徽章：八瓣团花 + 缠枝 -->
+    <g id="medallion" fill="none" stroke="#aacbe0" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="0" cy="0" r="46" stroke-opacity="0.9"/>
+      <circle cx="0" cy="0" r="34" stroke-opacity="0.55"/>
+      <g stroke="#e8f1f8" stroke-opacity="0.95">
+        <!-- 八瓣 -->
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z"/>
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z" transform="rotate(45)"/>
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z" transform="rotate(90)"/>
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z" transform="rotate(135)"/>
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z" transform="rotate(180)"/>
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z" transform="rotate(225)"/>
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z" transform="rotate(270)"/>
+        <path d="M0,-46 C10,-30 10,-30 0,-14 C-10,-30 -10,-30 0,-46 Z" transform="rotate(315)"/>
+      </g>
+      <!-- 中心小花 -->
+      <circle cx="0" cy="0" r="9" fill="#d9b25a" stroke="none" fill-opacity="0.85"/>
+      <!-- 缠枝角 -->
+      <path d="M46,0 C70,8 70,8 90,0" stroke-opacity="0.5"/>
+    </g>
+    <!-- 四角小卷草 -->
+    <g id="scroll" fill="none" stroke="#aacbe0" stroke-width="2" stroke-opacity="0.6">
+      <path d="M0,0 C30,-6 46,12 40,40 C36,58 18,60 10,46 C4,36 14,28 24,32"/>
+    </g>
+    <pattern id="tile" width="240" height="240" patternUnits="userSpaceOnUse">
+      <use href="#medallion" x="60" y="60"/>
+      <use href="#medallion" x="180" y="180" transform="scale(0.7)" style="transform-origin:180px 180px"/>
+      <use href="#scroll" x="0" y="120"/>
+      <use href="#scroll" x="240" y="0" transform="rotate(180 240 0)"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#tile)"/>
+  <!-- 中央大团花，提升视觉中心 -->
+  <use href="#medallion" x="600" y="400" transform="scale(2.2)" style="transform-origin:600px 400px" stroke-opacity="0.5"/>
+</svg>

@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>�걾չʾ �� �����кʹ������زĿ������ֻ�ƽ̨</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<!-- ȫվȡ����¼�Ž��������¼������� -->
+<body>
+  <main class="page-wrap">
+    <div class="page-head">
+      <h1>�걾չʾ</h1>
+      <p>�����к�Ҥ������״ɱ걾ͼ�� �� ���� / �ڱ� / ���� / ������ġ���ӽǳ���/p>
+    </div>
+
+    <!-- ============ �걾 1��0273-0100043-1 ============ -->
+    <section class="spec-block">
+      <div class="spec-head">
+        <span class="spec-no">ͼ3-1 �� �걾 00273-0100043-1</span>
+        <h3>A??����бֱ���루�����룩���ڱ�ģӡĦ����/h3>
+      </div>
+      <div class="spec-grid">
+        <figure class="spec-main">
+          <img src="../assets/images/spec1-b.jpg" alt="�걾00273-0100043-1 �ڱڸ��ӣ�ģӡĦ����" />
+          <figcaption>�ڱڸ��� �� ģӡĦ����/figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec1-a.jpg" alt="�걾00273-0100043-1 ����" />
+          <figcaption>���� �� ����״бֱ��</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec1-c.jpg" alt="�걾00273-0100043-1 ����" />
+          <figcaption>���� �� Ȧ�㼫�����</figcaption>
+        </figure>
+        <figure class="spec-line">
+          <img src="../assets/images/spec1-d.jpg" alt="�걾00273-0100043-1 ������ͼ" />
+          <figcaption>������ġ �� Ħ����ˮ���ȱ�0��cm��/figcaption>
+        </figure>
+      </div>
+      <p class="spec-desc">A�ͣ�����бֱ���루�����룩������Բ��������бֱ�ʶ���״����Ȧ����Ȧ�㡣���걾���ڣ�Բ�����������бֱ��Ȧ�㼫�����������Ȧ�㣬̥��ϸ��/p>
+      <div class="spec-tags"><span>A�Ͷ�����</span><span>ģӡĦ����/span><span>̥�ʾ�/span></div>
+    </section>
+
+    <!-- ============ �걾 2��0273-0100043-2 ============ -->
+    <section class="spec-block">
+      <div class="spec-head">
+        <span class="spec-no">ͼ3-2 �� �걾 00273-0100043-2</span>
+        <h3>�����??�� �ڱ�ģӡ����</h3>
+      </div>
+      <div class="spec-grid">
+        <figure class="spec-main">
+          <img src="../assets/images/spec2-b.jpg" alt="�걾00273-0100043-2 �ڱڸ��ӣ�ģӡ���� />
+          <figcaption>�ڱڸ��� �� ģӡ����</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec2-a.jpg" alt="�걾00273-0100043-2 ����" />
+          <figcaption>���� �� ��΢��Ʋ</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec2-c.jpg" alt="�걾00273-0100043-2 ����" />
+          <figcaption>���� �� ����ɫ��</figcaption>
+        </figure>
+        <figure class="spec-line">
+          <img src="../assets/images/spec2-d.jpg" alt="�걾00273-0100043-2 ������ͼ" />
+          <figcaption>������ġ �� ���ƣ��ȱ�0��cm��/figcaption>
+        </figure>
+      </div>
+      <p class="spec-desc">���ڣ�Բ������΢��Ʋ���������бֱ��Ȧ�㡣���ա�̥��ϸ�壬�Ұ�̥������ʧ�⣬��ʩ���ԣ���ʩ�����¸����ڱ�ģӡ���ơ�/p>
+      <div class="spec-tags"><span>ģӡ����</span><span>����</span><span>�Ұ�̥/span><span>�ھ� 12.2 �� �׾� 3.3 �� ͨ�� 4.9 cm</span></div>
+    </section>
+
+    <!-- ============ �걾 3��1161-01000476 ============ -->
+    <section class="spec-block">
+      <div class="spec-head">
+        <span class="spec-no">ͼ3-28 �� �걾 01161-0100476</span>
+        <h3>����бֱ���� �� �ڱ�ģӡ�ƣ�����ԣ�</h3>
+      </div>
+      <div class="spec-grid">
+        <figure class="spec-main">
+          <img src="../assets/images/spec3-b.jpg" alt="�걾01161-0100476 �ڱڸ��ӣ�ģӡ��" />
+          <figcaption>�ڱڸ��� �� ģӡ��/figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec3-a.jpg" alt="�걾01161-0100476 ����" />
+          <figcaption>���� �� �ڲ���ʧ��/figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec3-c.jpg" alt="�걾01161-0100476 ����" />
+          <figcaption>���� �� ��ȦԽ/figcaption>
+        </figure>
+        <figure class="spec-line">
+          <img src="../assets/images/spec3-d.jpg" alt="�걾01161-0100476 ������ͼ" />
+          <figcaption>������ġ �� �ڱ�ӡ�ƣ��ȱ�0��cm��/figcaption>
+        </figure>
+      </div>
+      <p class="spec-desc">���ڣ�Բ�����ڲ���ʧԲ������бֱ����Ȧ�㡣̥��ϸ�ܼ��£��Ұ�̥���������ʩ�Բ����������ߣ��Գ����ɫ����ʩ���ԣ���ʩ�����¸����ڱ���ģӡ�ơ�/p>
+      <div class="spec-tags"><span>ģӡ��/span><span>�����/span><span>�Ұ�̥/span><span>�ھ� 12.8 �� �׾� 3.7 �� ͨ�� 5.4 cm</span></div>
+    </section>
+
+    <!-- ============ �걾 4��1373-0100579 ============ -->
+    <section class="spec-block">
+      <div class="spec-head">
+        <span class="spec-no">ͼ3-34 �� �걾 01373-0100579</span>
+        <h3>����бֱ���� �� �ڱ�ģӡӤϷ�ƣ�����ԣ�</h3>
+      </div>
+      <div class="spec-grid">
+        <figure class="spec-main">
+          <img src="../assets/images/spec4-b.jpg" alt="�걾01373-0100579 �ڱڸ��ӣ�ģӡӤϷ��" />
+          <figcaption>�ڱڸ��� �� ģӡӤϷ��/figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec4-a.jpg" alt="�걾01373-0100579 ����" />
+          <figcaption>���� �� ����бֱ</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/spec4-c.jpg" alt="�걾01373-0100579 ����" />
+          <figcaption>���� �� ���ղ�/figcaption>
+        </figure>
+        <figure class="spec-line">
+          <img src="../assets/images/spec4-d.jpg" alt="�걾01373-0100579 ������ͼ" />
+          <figcaption>������ġ �� ӤϷ�ƣ����� 0��cm��/figcaption>
+        </figure>
+      </div>
+      <p class="spec-desc">���ڣ�Բ��������бֱ����Ȧ�㡣̥��ϸ�ܼ��£��Ұ�̥������Ө�󣬲����ʸн�ǿ���Գ����ɫ����ʩ���ԣ���ʩ�����¸����ڱ���ģӡ�ơ������е��պۡ�/p>
+      <div class="spec-tags"><span>ģӡӤϷ��/span><span>�����/span><span>���ղ�/span><span>�ھ� 10.5 �� �׾� 4.2 �� ͨ�� 3.3 cm</span></div>
+    </section>
+
+    <!-- ============ ��عݲزζ�============ -->
+    <section class="section">
+      <div class="section__title">
+        <h2>��عݲزζ�/h2>
+        <p>�뱾���걾ͬҤͬ�ڡ��ɻ�Ϊӡ֤�Ĳ���ݲ�Ʒ��Ϣ</p>
+      </div>
+      <div class="container">
+        <div class="cards">
+          <div class="card">
+            <div class="emblem">Ħ��</div>
+            <h3>Ӱ��ӡ��Ħ��ˮ���ƴ�??/h3>
+            <p>���������Σ�����б�ڣ�СȦ�㣻����ӡ�žգ��ڱ�ӡĦ��ˮ���ƣ���ӡģ������ͬ��964 ������������к�Ҥ���ֲع���׳������������ݡ��ڵ�13 �� �׾� 3.7 �� ��4.1 cm��/p>
+          </div>
+          <div class="card">
+            <div class="emblem">��ģ</div>
+            <h3>Ħ��ˮ����ӡ������ģ</h3>
+            <p>ӡģ��Ģ���Σ�Բ��ʵ����ӡ������Ħ��ˮ���ƣ�ģ�����ž��ƣ�̥�ʻҰס���������������������Ϊ�к�Ҥ������֮һ����ģ�����ͬ�������о��δ������ƴ�ҵ����Ҫʵ֤���� 6.4 �� ֱ�� 13 �� ���� 4.5 cm��/p>
+          </div>
+          <div class="card">
+            <div class="emblem em-sm">��֦??/div>
+            <h3>Ӱ�����ϯ�ز�֦����ӡ��??/h3>
+            <p>�������������Σ�����΢���ڣ�ƽ��Ȧ�㣻����ӡ������Ϊϯ�ز�֦�ջ��ơ�986 ��ӳع���ɽ�Ѳس������ֲع���׳������������ݡ��� 7.8 �� �ھ� 18 �� �׾� 5.5 cm��/p>
+          </div>
+        </div>
+        <p class="ip-note one-line">������Դ������׳������������ݲ�Ʒ��¼���ٶȰٿ��������������ҳ�걾ͼ�漭�ԡ���˵�к�Ҥ�����ͼ�棬������ҵʹ������ϵ��Ȩ��λ��/p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/common.js?v=20260918v17"></script>
+  <script>window.PAGE_INFO = { path: '/pages/specimen.html', title: '�걾չʾ' };</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>֪ʶͼ�� �� �����кʹ������زĿ������ֻ�ƽ̨</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<!-- ȫվȡ����¼�Ž��������¼������� -->
+<body>
+  <main class="page-wrap">
+    <div class="page-head">
+      <h1>֪ʶͼ��</h1>
+      <p>���������͡����ա��Ļ�����Ĺ�����������ӻ�</p>
+    </div>
+    <div class="placeholder">
+      <div class="icon">????/div>
+      <h3>֪ʶͼ�� �� ������ڼ�/h3>
+      <p>�˴��������кʹ�����֪ʶͼ�ף��Խڵ����ϵ��������ĸ�⡢���͡����չ������Ļ�Ԣ�⡣br />��ǰΪ�հ׿�ܣ�����ڴ����н���ͼ�����ݻ���ӻ������/p>
+    </div>
+  </main>
+
+  <script src="../assets/js/common.js?v=20260918v17"></script>
+  <script>window.PAGE_INFO = { path: '/pages/knowledge.html', title: '֪ʶͼ��' };</script>
+</body>
+</html>

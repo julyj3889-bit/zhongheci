@@ -1,0 +1,26 @@
+<!-- 壮锦民族纹样平铺底纹（120x120 可无缝平铺） -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#0c1f1a"/>
+  <!-- 中心菱形：金线外框 + 碧绿内框（壮锦经典几何） -->
+  <g fill="none" stroke="#d4af37" stroke-width="2">
+    <rect x="34" y="34" width="52" height="52" transform="rotate(45 60 60)"/>
+  </g>
+  <g fill="none" stroke="#1e8a6b" stroke-width="2">
+    <rect x="44" y="44" width="32" height="32" transform="rotate(45 60 60)"/>
+  </g>
+  <!-- 四角朱红三角 -->
+  <g fill="#b5402f" opacity="0.85">
+    <path d="M0 0 L22 0 L0 22 Z"/>
+    <path d="M120 0 L98 0 L120 22 Z"/>
+    <path d="M0 120 L22 120 L0 98 Z"/>
+    <path d="M120 120 L98 120 L120 98 Z"/>
+  </g>
+  <!-- 中心点 + 边中点小金方 -->
+  <circle cx="60" cy="60" r="4" fill="#d4af37"/>
+  <g fill="#d4af37">
+    <rect x="57" y="2" width="6" height="6"/>
+    <rect x="57" y="112" width="6" height="6"/>
+    <rect x="2" y="57" width="6" height="6"/>
+    <rect x="112" y="57" width="6" height="6"/>
+  </g>
+</svg>

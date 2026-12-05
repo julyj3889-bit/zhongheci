@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "name": "中和窑古瓷纹样基因库",
+    "version": "3.1.0",
+    "updated": "2026-10-12",
+    "note": "按《纹样基因.doc》最终版重建：删除菊花卷草纹，修正纹样18名称为三簇团花环形纹，共24条独立纹样。"
+  },
+  "patterns": [
+    {
+      "no": 1,
+      "name": "缠枝玫瑰纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形构图，中心为抽象化玫瑰花卉，花瓣以疏密排线和流畅曲线表现，外围环绕编织纹边框，线条粗细变化丰富。",
+      "meaning": "繁荣兴盛，美好圆满。",
+      "image": "patterns/pat_001_thumb.jpg",
+      "thumb": "patterns/pat_001_thumb.jpg",
+      "ref": "patterns/pat_001_ref.jpg"
+    },
+    {
+      "no": 2,
+      "name": "缠枝花卉纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形轮廓内三朵相似花卉对称分布，搭配卷曲缠绕的藤蔓与叶片，叶片带细密排线表现质感，线条流畅繁复。",
+      "meaning": "生生不息，吉祥绵长。",
+      "image": "patterns/pat_002_thumb.jpg",
+      "thumb": "patterns/pat_002_thumb.jpg",
+      "ref": "patterns/pat_002_ref.jpg"
+    },
+    {
+      "no": 3,
+      "name": "折枝花卉纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "正圆形轮廓框定，中心为抽象化花卉与叶片造型，以轮廓线勾勒花瓣、叶形，部分以短线表现纹理，构图饱满对称。",
+      "meaning": "清雅高洁，平安顺遂。",
+      "image": "patterns/pat_003_thumb.jpg",
+      "thumb": "patterns/pat_003_thumb.jpg",
+      "ref": "patterns/pat_003_ref.jpg"
+    },
+    {
+      "no": 4,
+      "name": "婴戏纹",
+      "category": "婴戏纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "八边形过渡圆形轮廓，内以卷草花卉作底衬，分布三个姿态灵动的孩童形象，点状纹理点缀其间，构图饱满对称。",
+      "meaning": "子孙绵延，喜乐安康。",
+      "image": "patterns/pat_005_thumb.jpg",
+      "thumb": "patterns/pat_005_thumb.jpg",
+      "ref": "patterns/pat_005_ref.jpg"
+    },
+    {
+      "no": 5,
+      "name": "花卉卷草纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "不规则多边形载体内，左右两侧为花卉造型，中间为卷叶纹样，线条简洁流畅，呈古典装饰纹样特征。",
+      "meaning": "连绵不绝，繁荣昌盛。",
+      "image": "patterns/pat_007_thumb.jpg",
+      "thumb": "patterns/pat_007_thumb.jpg",
+      "ref": "patterns/pat_007_ref.jpg"
+    },
+    {
+      "no": 6,
+      "name": "八瓣花卉纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "中心为八瓣花卉，外围环绕对称卷草纹与羽翼状纹饰，带古典浮雕质感，被双层同心圆框定，纯白背景。",
+      "meaning": "圆满吉祥，祥瑞护佑。",
+      "image": "patterns/pat_008_thumb.jpg",
+      "thumb": "patterns/pat_008_thumb.jpg",
+      "ref": "patterns/pat_008_ref.jpg"
+    },
+    {
+      "no": 7,
+      "name": "回纹缠枝花卉纹",
+      "category": "几何纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "三层结构：外圈环绕连续卷云回纹装饰带，中间为花卉卷草与抽象几何融合的主体纹样，中心圆核内嵌套卷曲花纹，整体对称。",
+      "meaning": "富贵不断头，生生不息。",
+      "image": "patterns/pat_009_thumb.jpg",
+      "thumb": "patterns/pat_009_thumb.jpg",
+      "ref": "patterns/pat_009_ref.jpg"
+    },
+    {
+      "no": 8,
+      "name": "涡旋放射纹",
+      "category": "几何纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "多层同心圆嵌套结构，中心为交织缠绕的曲线涡旋，向外辐射出长短不一的平行线纹，线条疏密有致，整体呈涡旋放射状，简约抽象，线条带有手绘感。",
+      "meaning": "生生不息，万物生长，绵延永恒。",
+      "image": "patterns/pat_010_thumb.jpg",
+      "thumb": "patterns/pat_010_thumb.jpg",
+      "ref": "patterns/pat_010_ref.jpg"
+    },
+    {
+      "no": 9,
+      "name": "抽象同心圆纹",
+      "category": "几何纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "双层同心圆结构，外层大圆内分布不规则的曲线、折线等装饰性线条，中心小圆内有简洁曲线勾勒，整体简约抽象，留白较多。",
+      "meaning": "圆满归一，和谐共生。",
+      "image": "patterns/pat_012_thumb.jpg",
+      "thumb": "patterns/pat_012_thumb.jpg",
+      "ref": "patterns/pat_012_ref.jpg"
+    },
+    {
+      "no": 10,
+      "name": "人面花卉纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形边框内，核心为形态抽象的人面造型，五官以简洁线条勾勒，人面周围环绕风格化的多瓣花卉与叶片纹样，叶片线条富有动感，整体纹样紧凑，线条简练流畅。",
+      "meaning": "人丁兴旺，生生不息，和乐安康。",
+      "image": "patterns/pat_015_thumb.jpg",
+      "thumb": "patterns/pat_015_thumb.jpg",
+      "ref": "patterns/pat_015_ref.jpg"
+    },
+    {
+      "no": 11,
+      "name": "山石纹",
+      "category": "几何纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形构图内，以线条与排线阴影刻画抽象的山石地貌形态，线条疏密交错表现岩石纹理与立体感，整体风格偏素描速写，装饰性强。",
+      "meaning": "坚如磐石，基业长青，稳固吉祥。",
+      "image": "patterns/pat_016_thumb.jpg",
+      "thumb": "patterns/pat_016_thumb.jpg",
+      "ref": "patterns/pat_016_ref.jpg"
+    },
+    {
+      "no": 12,
+      "name": "花卉环纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "源同心圆结构，最外层为细圆环轮廓，内圈圆环之间环绕分布对称的花卉造型线条纹样，以花瓣形态为主，线条简洁流畅，中间为留白圆形区域，整体呈传统装饰纹样风格，构图对称均衡。",
+      "meaning": "圆满团圆，吉祥和美。",
+      "image": "patterns/pat_017_thumb.jpg",
+      "thumb": "patterns/pat_017_thumb.jpg",
+      "ref": "patterns/pat_017_ref.jpg"
+    },
+    {
+      "no": 13,
+      "name": "鱼莲纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形轮廓内绘制鱼的造型，鱼鳞、鱼鳍等细节以线条细腻表现，搭配花卉与水波类装饰线条环绕鱼身，构图饱满，线条简洁流畅。",
+      "meaning": "年年有余，连年有余，富足吉祥。",
+      "image": "patterns/pat_018_thumb.jpg",
+      "thumb": "patterns/pat_018_thumb.jpg",
+      "ref": "patterns/pat_018_ref.jpg"
+    },
+    {
+      "no": 14,
+      "name": "八瓣花卉同心圆纹",
+      "category": "几何纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "同心圆结构，中心为八瓣花卉造型，花瓣带纹理细节，向外环绕放射状线条装饰带，最外层为连续卷草纹与几何纹样构成的边框，线条流畅规整，对称典雅。",
+      "meaning": "圆满吉祥，和谐统一，生生不息。",
+      "image": "patterns/pat_019_thumb.jpg",
+      "thumb": "patterns/pat_019_thumb.jpg",
+      "ref": "patterns/pat_019_ref.jpg"
+    },
+    {
+      "no": 15,
+      "name": "卷草花卉团状纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "团形构图，块面化表现花卉与卷曲枝叶，花型内嵌于流畅回旋的枝蔓之间，黑白对比强烈，造型简约凝练。",
+      "meaning": "繁花常青，绵延不绝，喜乐常伴。",
+      "image": "patterns/pat_020_thumb.jpg",
+      "thumb": "patterns/pat_020_thumb.jpg",
+      "ref": "patterns/pat_020_ref.jpg"
+    },
+    {
+      "no": 16,
+      "name": "瓷片式折枝花叶纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "不规则多边形瓷片轮廓，内部排布折枝花草，搭配细密短线条作肌理装饰，线条灵动，保留古瓷残片的装饰质感。",
+      "meaning": "草木逢春，生机盎然，岁岁安康。",
+      "image": "patterns/pat_021_thumb.jpg",
+      "thumb": "patterns/pat_021_thumb.jpg",
+      "ref": "patterns/pat_021_ref.jpg"
+    },
+    {
+      "no": 17,
+      "name": "三簇团花环形纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形轮廓，三簇团花搭配叶片呈环形错落排布，花叶层次分明，线条经过几何提炼，构图均衡舒展。",
+      "meaning": "繁花聚瑞，和美顺遂，生生不息。",
+      "image": "patterns/pat_022_thumb.jpg",
+      "thumb": "patterns/pat_022_thumb.jpg",
+      "ref": "patterns/pat_022_ref.jpg"
+    },
+    {
+      "no": 18,
+      "name": "云地瑞兽圆纹",
+      "category": "瑞兽纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "双层同心圆边框，中心为卷曲瑞兽造型，四周搭配形态多变的云纹，线条婉转流动，整体构图饱满大气。",
+      "meaning": "瑞兽护佑，云呈吉兆，驱邪纳祥。",
+      "image": "patterns/pat_023_thumb.jpg",
+      "thumb": "patterns/pat_023_thumb.jpg",
+      "ref": "patterns/pat_023_ref.jpg"
+    },
+    {
+      "no": 19,
+      "name": "缠枝婴戏花卉圆纹",
+      "category": "婴戏纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形构图，三名婴童穿插于缠枝花卉之间，卷草与花叶分隔画面，人物造型简练活泼，疏密有致。",
+      "meaning": "多子多福，阖家兴旺，孩童康健。",
+      "image": "patterns/pat_024_thumb.jpg",
+      "thumb": "patterns/pat_024_thumb.jpg",
+      "ref": "patterns/pat_024_ref.jpg"
+    },
+    {
+      "no": 20,
+      "name": "缠枝莲荷圆纹",
+      "category": "花卉纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "单圆环边框，数朵莲花由连续回旋枝蔓串联，花叶舒展，层次柔和，整体循环对称。",
+      "meaning": "品性清和，清廉吉祥，连绵不绝。",
+      "image": "patterns/pat_025_thumb.jpg",
+      "thumb": "patterns/pat_025_thumb.jpg",
+      "ref": "patterns/pat_025_ref.jpg"
+    },
+    {
+      "no": 21,
+      "name": "几何边饰瑞兽圆纹",
+      "category": "瑞兽纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形构图，外圈为三角几何连续边饰，内部为抽象化瑞兽纹样，线条棱角分明，几何感强烈。",
+      "meaning": "万象安定，守福辟邪，基业稳固。",
+      "image": "patterns/pat_026_thumb.jpg",
+      "thumb": "patterns/pat_026_thumb.jpg",
+      "ref": "patterns/pat_026_ref.jpg"
+    },
+    {
+      "no": 22,
+      "name": "双凤衔花圆纹",
+      "category": "瑞兽纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形边框，双凤相对环绕中心花卉，搭配方孔古钱纹样与卷草飘带，造型对称华丽。",
+      "meaning": "鸾凤和鸣，富贵吉祥，祥瑞临门。",
+      "image": "patterns/pat_027_thumb.jpg",
+      "thumb": "patterns/pat_027_thumb.jpg",
+      "ref": "patterns/pat_027_ref.jpg"
+    },
+    {
+      "no": 23,
+      "name": "卷草游鱼同心圆纹",
+      "category": "几何纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "同心圆结构，中心为团花，主体游鱼环绕花心，外圈由连续扭绳状卷草构成环形边框，线条回旋流畅。",
+      "meaning": "连年有余，富足圆满，万事顺遂。",
+      "image": "patterns/pat_028_thumb.jpg",
+      "thumb": "patterns/pat_028_thumb.jpg",
+      "ref": "patterns/pat_028_ref.jpg"
+    },
+    {
+      "no": 24,
+      "name": "卷草花卉同心圆纹",
+      "category": "几何纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形瓷心构图，中心为花卉式圆心，外围卷草、枝蔓与叶状元素呈环形回旋排布，内外圈层次清楚，线条经几何化提炼后更简洁规整。",
+      "meaning": "卷草连绵寓意吉祥永续，花卉圆心寓意圆满和合，整体有生生不息、富贵相连的装饰寓意。",
+      "image": "patterns/pat_029_thumb.jpg",
+      "thumb": "patterns/pat_029_thumb.jpg",
+      "ref": "patterns/pat_029_ref.jpg"
+    }
+  ]
+}

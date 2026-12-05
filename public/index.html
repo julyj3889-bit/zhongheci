@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 视口：移动端自适应关键；viewport-fit=cover 适配刘海屏 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>广西中和瓷纹样素材库与数字化平台</title>
+  <meta name="description" content="传承千年制瓷技艺，数字化中和瓷纹样素材库" />
+
+  <!-- =============================================================
+       全部样式内联（单文件交付）：设计变量 + 基础重置 + 全屏视频背景
+       + 导航 + 英雄区 + 卡片/区块 + 页脚 + 弹窗 + 响应式
+       ============================================================= -->
+  <style>
+    /* ----------------------------- 设计变量（配色与尺寸令牌） ----------------------------- */
+    :root {
+      --bg-deep: #07131c;        /* 最深背景（墨） */
+      --bg: #0b1a26;             /* 主背景（深影青） */
+      --bg-soft: #0f2433;        /* 卡片背景 */
+      --gold: #e3b85a;           /* 金（主强调色） */
+      --gold-soft: #f3d385;
+      --blue: #7fb4d6;           /* 青花蓝 */
+      --jade: #1e8a6b;           /* 碧绿 */
+      --text: #f6f3ec;           /* 主文字（白） */
+      --text-dim: #b6c6d2;       /* 次级文字 */
+      --line: rgba(227,184,90,0.28); /* 金色描边 */
+      --radius: 14px;
+      --maxw: 1200px;
+      --nav-h: 64px;      /* 顶栏高度 */
+      --nav-2h: 48px;     /* 第二行菜单栏高度 */
+    }
+
+    /* ----------------------------- 基础重置 ----------------------------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg-deep);   /* 视频加载前/失败时的兜底底色，避免白屏闪烁 */
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;           /* 防止横向滚动条 */
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* =============================================================
+       核心：全屏视频背景
+       - position:fixed 脱离文档流 → 不产生滚动条，始终铺满视口
+       - object-fit:cover 保持比例、铺满、超出部分裁剪
+       - z-index:-2 置于最底层；video 之上再叠一层遮罩(-1)，文字内容(z-index≥2)在其上
+       - pointer-events:none 让点击穿透到上层内容
+       - width/height 用 100%（非 100vw/100vh）以避免滚动条宽度导致横向溢出
+       ============================================================= */
+    #bgVideo {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;            /* 保持比例 + 铺满 + 超出裁剪 */
+      z-index: -2;                  /* 最底层 */
+      pointer-events: none;         /* 鼠标穿透，不拦截页面交互 */
+      background: var(--bg-deep);   /* 视频缓冲/失败时的兜底底色 */
+    }
+    /* 全局半透明深色遮罩：压暗视频，保证全站文字清晰（位于视频之上、内容之下） */
+    #bgOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7,19,28,0.30) 0%, rgba(7,19,28,0.60) 100%);
+    }
+
+    /* ----------------------------- 顶部导航（两行：顶栏 + 居中菜单栏） ----------------------------- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      display: flex; flex-direction: column;
+      background: linear-gradient(180deg, rgba(6,18,15,0.94), rgba(6,18,15,0.72));
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav__top {
+      height: var(--nav-h); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 24px;
+    }
+    .nav__bar {
+      height: var(--nav-2h); display: flex; align-items: center; justify-content: center;
+      border-top: 1px solid var(--line); background: rgba(6,18,15,0.35);
+    }
+    .nav__brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 19px; font-weight: 700; color: var(--gold);
+      letter-spacing: 1px; white-space: nowrap;
+    }
+    .nav__brand .seal {
+      width: 30px; height: 30px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--jade), var(--gold));
+      display: grid; place-items: center; color: #07131c; font-size: 16px; font-weight: 800;
+      box-shadow: 0 0 0 2px rgba(227,184,90,0.35);
+    }
+    .nav__menu { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav__menu a {
+      display: block; padding: 8px 16px; border-radius: 8px;
+      color: var(--text-dim); font-size: 15px; transition: .2s;
+    }
+    .nav__menu a:hover { color: var(--gold); background: rgba(212,175,55,0.08); }
+    .nav__menu a.active { color: var(--gold); background: rgba(212,175,55,0.14); font-weight: 600; }
+
+    /* 汉堡按钮（移动端显示） */
+    .nav__toggle {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: 0; padding: 8px;
+    }
+    .nav__toggle span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: .3s; }
+
+    /* 顶栏右侧：时钟 + 汉堡 */
+    .nav__right { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+    .nav__clock { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3; user-select: none; }
+    .nav__clock .d1 { color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: 0.5px; }
+    .nav__clock .d2 { color: var(--gold-soft); font-size: 13px; opacity: 0.9; }
+
+    /* ----------------------------- 首页英雄区（文字叠加在全屏视频之上） ----------------------------- */
+    .hero {
+      position: relative; z-index: 2;
+      min-height: 100vh; display: grid; place-items: center;
+      text-align: center; padding: calc(var(--nav-h) + var(--nav-2h) + 40px) 20px 90px;
+    }
+    /* 英雄区专属遮罩：底部再加深，保证大标题清晰（位于视频之上、文字之下） */
+    .hero__overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(7,19,28,0.25) 0%, rgba(7,19,28,0.45) 55%, rgba(7,19,28,0.75) 100%);
+    }
+    .hero__inner { position: relative; z-index: 2; max-width: 880px; }
+    .hero__eyebrow {
+      display: inline-block; padding: 6px 16px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--gold); font-size: 13px; letter-spacing: 2px; margin-bottom: 22px;
+    }
+    .hero__title {
+      font-size: clamp(30px, 6vw, 58px); font-weight: 800; line-height: 1.2; color: #fff;
+      text-shadow: 0 2px 18px rgba(0,0,0,.55);
+    }
+    .hero__subtitle {
+      margin-top: 14px; font-size: clamp(18px, 3.4vw, 28px); font-weight: 700;
+      color: var(--gold); letter-spacing: 1px; text-shadow: 0 2px 14px rgba(0,0,0,.5);
+    }
+    .hero__desc {
+      margin: 18px auto 0; max-width: 700px; color: var(--text); opacity: .92;
+      font-size: clamp(14px, 2.4vw, 18px); text-shadow: 0 1px 10px rgba(0,0,0,.5);
+    }
+    .hero__actions { margin-top: 34px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* 通用按钮 */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 13px 28px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      border: 1px solid transparent; transition: transform .15s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: #07131c; box-shadow: 0 8px 22px rgba(227,184,90,0.32);
+    }
+    .btn--ghost { background: rgba(255,255,255,0.04); color: var(--text); border-color: var(--gold); }
+    .btn--ghost:hover { background: rgba(227,184,90,0.12); color: var(--gold); }
+
+    /* ----------------------------- 内容区块 / 卡片 ----------------------------- */
+    .section { position: relative; z-index: 2; padding: 60px 0; }
+    .section__title { text-align: center; margin-bottom: 30px; }
+    .section__title h2 { font-size: clamp(24px, 4vw, 34px); color: var(--gold); }
+    .section__title p { color: var(--text-dim); margin-top: 6px; }
+
+    /* 通栏大图（制瓷流程等）：金边画框 + 图注 */
+    .media-frame {
+      margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      background: var(--bg-soft); box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+    .media-frame img { width: 100%; display: block; }
+    .media-frame figcaption {
+      padding: 14px 18px; text-align: center; color: var(--gold-soft);
+      font-size: 13px; letter-spacing: 1px; border-top: 1px solid var(--line);
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .card__img {
+      width: 100%; height: 150px; object-fit: cover; border-radius: 10px;
+      border: 1px solid var(--line); margin-bottom: 14px; display: block; background: #0b1a26;
+    }
+    .card {
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .card h3 { color: var(--text); font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--text-dim); font-size: 14px; }
+    .card a.more { display: inline-block; margin-top: 12px; color: var(--gold); font-size: 14px; }
+
+    /* ----------------------------- 页脚 ----------------------------- */
+    .footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding: 28px 20px; text-align: center; color: var(--text-dim); font-size: 13px; }
+
+    /* ----------------------------- 教学视频弹窗（复用登录弹窗样式） ----------------------------- */
+    .login-overlay {
+      position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+      background: rgba(3,10,8,0.86); backdrop-filter: blur(6px); padding: 20px;
+    }
+    .login-overlay.hidden { display: none; }
+    .login-card {
+      position: relative; width: 100%; max-width: 380px; background: var(--bg-soft);
+      border: 1px solid var(--line); border-radius: 18px; padding: 30px 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    }
+    .login-card h2 { text-align: center; color: var(--gold); font-size: 22px; margin-bottom: 4px; }
+    .login-card .sub { text-align: center; color: var(--text-dim); font-size: 13px; margin-bottom: 20px; }
+    .video-frame { position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden;
+      background: #000; display: grid; place-items: center; color: var(--text-dim); }
+    /* 教学视频按真实比例完整显示，不被 16:9 裁切 */
+    .video-frame.is-video { aspect-ratio: auto; padding: 0; border: 0; background: #000; display: block; }
+    .video-frame.is-video video { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+
+    /* ----------------------------- 响应式：移动端 ----------------------------- */
+    @media (max-width: 768px) {
+      .nav__top { padding: 0 16px; }
+      .nav__brand { font-size: 16px; }
+      .nav__toggle { display: flex; }       /* 显示汉堡菜单 */
+      .nav__menu {
+        position: absolute; top: var(--nav-h); right: 12px; left: 12px;
+        flex-direction: column; align-items: stretch; gap: 4px;
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px; display: none; box-shadow: 0 16px 40px rgba(0,0,0,.5);
+      }
+      .nav__menu.open { display: flex; }
+      .nav__menu a { padding: 12px 14px; }
+      .nav__clock { display: none; }        /* 窄屏隐藏时钟，避免顶栏拥挤 */
+      .hero { min-height: 92vh; }
+      .cards { grid-template-columns: 1fr; }
+      .hero__actions .btn { width: 100%; justify-content: center; }
+    }
+    @media (max-width: 420px) {
+      .nav__brand span.full { display: none; } /* 极窄屏只留印章 */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =============================================================
+       全屏背景视频（核心）
+       属性说明：
+         autoplay  → 页面加载即尝试自动播放
+         muted     → 必须静音，否则浏览器会拦截自动播放（自动播放策略前提）
+         loop      → 无限循环
+         playsinline → iOS Safari 不强制全屏播放
+         preload="auto" → 预先缓冲，减少起播延迟
+       视频置于最底层(z-index:-2)，文字内容叠加其上。
+       ============================================================= -->
+  <video id="bgVideo" autoplay muted loop playsinline preload="auto">
+    <source src="assets/video/home-background.mp4" type="video/mp4" />
+    <!-- 兜底文案：仅当浏览器不支持 HTML5 视频时显示 -->
+    您的浏览器不支持 HTML5 视频背景，请升级到现代浏览器（Chrome / Edge / Firefox / Safari）。
+  </video>
+  <!-- 全局压暗遮罩（位于视频之上、内容之下），保证全站文字清晰 -->
+  <div id="bgOverlay"></div>
+
+  <!-- ============ 顶部导航（两行：顶栏 + 居中菜单栏） ============ -->
+  <header class="nav">
+    <div class="nav__top">
+      <a class="nav__brand" href="/index.html"><span class="seal">瓷</span><span class="full">广西中和瓷纹样素材库与数字化平台</span></a>
+      <div class="nav__right">
+        <!-- 实时时钟（公历 + 农历干支），由脚本填充 -->
+        <div class="nav__clock" id="navClock"><span class="d1"></span><span class="d2"></span></div>
+        <button class="nav__toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="nav__bar">
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="/index.html" data-page="index">首页</a></li>
+        <li><a href="/pages/intro.html" data-page="intro">中和瓷简介</a></li>
+        <li><a href="/pages/knowledge.html" data-page="knowledge">知识图谱</a></li>
+        <li><a href="/pages/specimen.html" data-page="specimen">标本展示</a></li>
+        <li><a href="/pages/genes.html" data-page="genes">基因库</a></li>
+        <li><a href="/pages/agent.html" data-page="agent">智能体</a></li>
+        <li><a href="/pages/experience.html" data-page="experience">体验馆</a></li>
+        <li><a href="/pages/innovation.html" data-page="innovation">创新坊</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ 首页英雄区（文字叠加在视频之上） ============ -->
+  <section class="hero">
+    <!-- 英雄区专属遮罩：底部加深，保证大标题清晰 -->
+    <div class="hero__overlay"></div>
+    <div class="hero__inner">
+      <span class="hero__eyebrow">GUANGXI ZHONGHE PORCELAIN · 数字纹样库</span>
+      <h1 class="hero__title">传承千年制瓷技艺</h1>
+      <p class="hero__subtitle">数字化中和瓷纹样素材库</p>
+      <p class="hero__desc">汇聚广西中和瓷纹样精品标本，解析传统制瓷纹样基因密码，构建纹样知识图谱，传承民族文化瑰宝，创新现代设计理念。</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/pages/genes.html">探索素材库</a>
+        <button class="btn btn--ghost" id="btnVideo" type="button">观看教学视频</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 瓷纹样分类（五大典型纹样） ============ -->
+  <section class="section">
+    <div class="section__title">
+      <h2>中和瓷纹样 · 分类</h2>
+      <p>摩羯纹 · 婴戏纹 · 海水纹 · 牡丹纹 · 莲瓣纹 —— 点击进入标本展示上传与管理。</p>
+    </div>
+    <div class="container">
+      <div class="cards">
+        <div class="card">
+          <img class="card__img" src="assets/images/moyao.jpg" alt="摩羯纹标本（梧州市宝丰博物馆藏）" />
+          <h3>摩羯纹</h3>
+          <p>源于唐代鎏金银盘中带翅的鱼形摩羯，是中和窑最具辨识度的装饰纹样。</p>
+          <a class="more" href="/pages/specimen.html">进入标本展示 →</a>
+        </div>
+        <div class="card">
+          <img class="card__img" src="assets/images/yingxi.jpg" alt="婴戏纹标本" />
+          <h3>婴戏纹</h3>
+          <p>孩童嬉戏入瓷，反映宋代世俗生活情趣，寓意多子多福、生生不息。</p>
+          <a class="more" href="/pages/specimen.html">进入标本展示 →</a>
+        </div>
+        <div class="card">
+          <img class="card__img" src="assets/images/haishui.jpg" alt="海水纹标本" />
+          <h3>海水纹</h3>
+          <p>层叠波涛铺满器身，寓意四海升平，常作主题纹样的地纹与边饰。</p>
+          <a class="more" href="/pages/specimen.html">进入标本展示 →</a>
+        </div>
+        <div class="card">
+          <img class="card__img" src="assets/images/mudan.jpg" alt="牡丹纹标本" />
+          <h3>牡丹纹</h3>
+          <p>折枝牡丹雍容盛放，象征富贵吉祥，多见于碗心、壶腹等醒目位置。</p>
+          <a class="more" href="/pages/specimen.html">进入标本展示 →</a>
+        </div>
+        <div class="card">
+          <img class="card__img" src="assets/images/lianban.jpg" alt="莲瓣纹标本" />
+          <h3>莲瓣纹</h3>
+          <p>取法佛教莲花的仰覆莲瓣环列器身，是青白瓷经典的口沿与足部边饰。</p>
+          <a class="more" href="/pages/specimen.html">进入标本展示 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 制瓷技艺 · 八大流程 ============ -->
+  <section class="section">
+    <div class="section__title">
+      <h2>制瓷技艺 · 八大流程</h2>
+      <p>上千次打磨，历经数日智造，心手合一 —— 中和窑瓷器烧制技艺</p>
+    </div>
+    <div class="container">
+      <figure class="media-frame">
+        <img src="assets/images/craft-process.jpg" alt="中和窑制瓷八大流程：原料淘洗、胎泥制备、拉坯成型、纹样雕刻、施釉工艺、装窑技艺、柴烧控制、出窑质检" />
+        <figcaption>① 原料淘洗 · ② 胎泥制备 · ③ 拉坯成型 · ④ 纹样雕刻 · ⑤ 施釉工艺 · ⑥ 装窑技术 · ⑦ 柴烧控制 · ⑧ 出窑质检</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    广西中和瓷纹样素材库与数字化平台 · 传承千年制瓷技艺，数字化中和瓷纹样
+  </footer>
+
+  <!-- =============================================================
+       全部脚本内联（单文件交付）
+       1) 导航时钟（公历 + 农历干支）与移动端菜单
+       2) 全屏背景视频：自动播放兼容处理（核心）
+       3) 教学视频弹窗
+       ============================================================= -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================
+       1) 导航：高亮当前页 + 实时时钟（公历 + 农历干支） + 汉堡菜单
+       ========================================================= */
+    // —— 高亮当前页菜单 ——
+    var path = location.pathname;
+    var key = (path.endsWith('index.html') || path === '/' || path === '')
+      ? 'index' : path.split('/').pop().replace('.html', '');
+    var cur = document.querySelector('.nav__menu a[data-page="' + key + '"]');
+    if (cur) cur.classList.add('active');
+
+    // —— 移动端汉堡菜单 ——
+    var toggle = document.getElementById('navToggle');
+    var menu = document.getElementById('navMenu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+      menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+      document.addEventListener('click', function () { menu.classList.remove('open'); });
+    }
+
+    // —— 农历数据表（1900-2100）：每年 1 个十六进制数 ——
+    var LUNAR_INFO = [
+      0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+      0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+      0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+      0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+      0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+      0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+      0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+      0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b5a0,0x195a6,
+      0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+      0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+      0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+      0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+      0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+      0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+      0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+      0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+      0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+      0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+      0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+      0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a4d0,0x0d150,0x0f252,
+      0x0d520
+    ];
+    var LUNAR_MONTHS = ['正','二','三','四','五','六','七','八','九','十','冬','腊'];
+    var LUNAR_DAYS = ['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+                      '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+                      '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+    var GAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    var ZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    var ZODIAC = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+    function leapMonth(y){ return LUNAR_INFO[y-1900] & 0xf; }
+    function leapDays(y){ return leapMonth(y) ? ((LUNAR_INFO[y-1900] & 0x10000) ? 30 : 29) : 0; }
+    function monthDays(y,m){ return (LUNAR_INFO[y-1900] & (0x10000 >> m)) ? 30 : 29; }
+    function lYearDays(y){ var s=348,i,info=LUNAR_INFO[y-1900]; for(i=0x8000;i>0x8;i>>=1) s+=(info&i)?1:0; return s+leapDays(y); }
+    function solarToLunar(date){
+      var offset=Math.floor((date-new Date(1900,0,31))/86400000), y=1900, temp=0;
+      for(; y<2101 && offset>0; y++){ temp=lYearDays(y); offset-=temp; }
+      if(offset<0){ offset+=temp; y--; }
+      var leap=leapMonth(y), isLeap=false, m=1;
+      for(; m<13 && offset>0; m++){
+        if(leap>0 && m===leap+1 && !isLeap){ --m; isLeap=true; temp=leapDays(y); }
+        else { temp=monthDays(y,m); }
+        if(isLeap && m===leap+1) isLeap=false;
+        offset-=temp;
+      }
+      if(offset===0 && leap>0 && m===leap+1){
+        if(isLeap) isLeap=false; else { isLeap=true; --m; }
+      }
+      if(offset<0){ offset+=temp; --m; }
+      return { year:y, month:m, day:offset+1, isLeap:isLeap };
+    }
+    function ganzhi(ly){ var i=(ly-4)%60; return GAN[i%10]+ZHI[i%12]+'年 · '+ZODIAC[i%12]; }
+    function startClock(){
+      var box=document.getElementById('navClock'); if(!box) return;
+      var d1=box.querySelector('.d1'), d2=box.querySelector('.d2');
+      var WEEK=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+      function tick(){
+        var now=new Date();
+        d1.textContent=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate()+' '+WEEK[now.getDay()];
+        var lu=solarToLunar(now);
+        d2.textContent=ganzhi(lu.year)+LUNAR_MONTHS[lu.month-1]+'月'+LUNAR_DAYS[lu.day-1]+(lu.isLeap?'（闰）':'');
+      }
+      tick(); setInterval(tick, 1000);
+    }
+    startClock();
+
+    /* =========================================================
+       2) 全屏背景视频：自动播放兼容处理（核心需求）
+       现代浏览器（Chrome/Edge/Firefox/Safari）仅允许“静音视频”自动播放。
+       本段做三件事：
+         (a) 强制静音 + 内联播放（属性与 DOM 属性双重设置，兼容不同内核）
+         (b) 主动调用 play()，若被策略拦截则监听首次用户交互再播（兜底）
+         (c) 标签页重新可见 / 窗口聚焦 / 意外暂停时自动续播，保证“无限循环、持续播放”
+       ========================================================= */
+    var video = document.getElementById('bgVideo');
+    if (video) {
+      // (a) 自动播放前置条件：必须静音 + 内联播放
+      video.muted = true;                 // 静音（DOM 属性）
+      video.defaultMuted = true;
+      if ('playsInline' in video) video.playsInline = true; // iOS 不强制全屏
+      video.setAttribute('muted', '');    // 部分 WebKit 内核只读属性
+      video.setAttribute('playsinline', '');
+
+      // 尝试播放；返回 Promise，失败时进入兜底
+      function attemptPlay() {
+        var p = video.play();
+        if (p && typeof p.then === 'function') {
+          p.catch(function () { bindInteractionFallback(); }); // 被拦截 → 绑定交互兜底
+        }
+      }
+
+      // (b) 兜底：极少数环境下即便静音也不允许自动播放
+      //     监听首次用户交互（点击/触摸/按键/滚轮），一次性触发播放后解绑
+      var bound = false;
+      function bindInteractionFallback() {
+        if (bound) return; bound = true;
+        var handler = function () {
+          video.play().catch(function () {});
+          ['click','touchstart','keydown','wheel'].forEach(function (e) {
+            document.removeEventListener(e, handler);
+          });
+        };
+        ['click','touchstart','keydown','wheel'].forEach(function (e) {
+          document.addEventListener(e, handler, { passive: true });
+        });
+      }
+
+      // (c) 持续播放保障：标签页重新可见 / 窗口聚焦 / 意外暂停时续播
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && video.paused) attemptPlay();
+      });
+      window.addEventListener('focus', function () {
+        if (video.paused) attemptPlay();
+      });
+      video.addEventListener('pause', function () {
+        if (document.hidden) return;       // 标签页隐藏导致的暂停不处理
+        setTimeout(function () { if (video.paused) attemptPlay(); }, 300);
+      });
+
+      // 页面加载即尝试自动播放
+      attemptPlay();
+    }
+
+    /* =========================================================
+       3) 教学视频弹窗（保留“观看教学视频”按钮功能）
+       ========================================================= */
+    var btnVideo = document.getElementById('btnVideo');
+    if (btnVideo) {
+      btnVideo.addEventListener('click', function () {
+        // 复用登录弹窗样式的遮罩层
+        var ov = document.createElement('div');
+        ov.className = 'login-overlay';
+        ov.innerHTML =
+          '<div class="login-card">' +
+            '<h2>教学视频</h2><div class="sub">中和窑制瓷技艺 · 数字纹样库导览</div>' +
+            '<div class="video-frame is-video">' +
+              // 真实教学视频（若存在）；onerror 时回退为“建设中”提示
+              '<video src="assets/video/teaching.mp4" controls playsinline preload="metadata" ' +
+                'style="width:100%;height:auto;max-height:70vh;display:block;background:#000;border-radius:12px" ' +
+                'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"></video>' +
+              '<div style="display:none;text-align:center"><div style="font-size:44px">&#9654;</div>' +
+                '<p style="margin-top:12px;color:#b6c6d2">教学视频模块建设中，敬请期待</p></div>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(ov);
+        // 点击遮罩空白处关闭
+        ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+      });
+    }
+
+    // 声明本页信息（便于后续浏览记录等扩展）
+    window.PAGE_INFO = { path: '/index.html', title: '首页' };
+  })();
+  </script>
+</body>
+</html>

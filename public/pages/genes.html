@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中和窑纹样基因库 · 广西中和瓷纹样素材库与数字化平台</title>
+<style>
+:root{
+  --navy:#1c3470;--navy-deep:#0d1a3c;--panel:#152a55;--panel-soft:#1b3568;
+  --gold:#f0c445;--pea:#8fc4a8;--line:rgba(255,255,255,.14);
+  --txt:#e8eefb;--txt-dim:#a9b8d8;--green:#3bb273;--purple:#8a6cd8;
+  --site-dark:#0b1a12;--site-gold:#f0c445;--site-gold-dim:#cdb27a;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+  background:linear-gradient(180deg,#0d1a3c 0%,#101f45 100%);color:var(--txt);min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;}
+
+/* ==================== 原平台导航条（保留原有布局） ==================== */
+.site-head{background:var(--site-dark);border-bottom:1px solid rgba(240,196,69,.25);}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 26px 4px;}
+.brand{display:flex;align-items:center;gap:11px;color:var(--site-gold);font-weight:700;font-size:17px;letter-spacing:1px;}
+.brand .logo{
+  width:36px;height:36px;border-radius:7px;flex:none;
+  background:linear-gradient(135deg,#f6d678,#d9a52e);color:#10241a;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;
+}
+.date-box{text-align:right;flex:none;}
+.date-box .d1{color:var(--site-gold);font-weight:700;font-size:15px;letter-spacing:.5px;}
+.date-box .d2{color:var(--site-gold-dim);font-size:11.5px;margin-top:3px;letter-spacing:.5px;}
+.nav-row{display:flex;justify-content:center;gap:2px;padding:2px 26px 10px;flex-wrap:wrap;}
+.nav-row a{
+  color:#e6c268;text-decoration:none;font-size:13.5px;padding:7px 15px;border-radius:4px;
+  cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.nav-row a:hover{color:#ffd76a;background:rgba(240,196,69,.1);}
+.nav-row a.active{background:var(--site-gold);color:#10241a;font-weight:700;}
+
+/* ==================== 页面内容 ==================== */
+.wrap{padding:22px 24px 40px;max-width:1400px;margin:0 auto;}
+
+.libshell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;
+  box-shadow:0 4px 18px rgba(0,0,0,.22);}
+.libbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.libbar input[type=text]{background:var(--navy-deep);border:1px solid var(--line);color:var(--txt);
+  border-radius:8px;padding:8px 12px;font-size:13px;width:220px;font-family:inherit;}
+.chip{background:var(--navy-deep);border:1px solid var(--line);color:var(--txt-dim);
+  padding:6px 14px;border-radius:16px;font-size:12px;}
+.chip.active{background:var(--gold);color:#1c3470;border-color:var(--gold);font-weight:700;}
+.chip.gene{background:rgba(240,196,69,.18);color:var(--gold);border-color:var(--gold);}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.grid.list{grid-template-columns:1fr;gap:10px;}
+.card{position:relative;background:var(--panel-soft);border:2px solid transparent;border-radius:14px;
+  overflow:hidden;transition:.22s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.card:hover{border-color:rgba(240,196,69,.65);transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.38);}
+.card.sel{border-color:var(--pea);box-shadow:0 0 0 3px rgba(143,196,168,.22);}
+.card .thumb{position:relative;aspect-ratio:1/1;background:#eef1f8;overflow:hidden;}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+.card:hover .thumb img{transform:scale(1.07);}
+.cat-tag{position:absolute;left:8px;top:8px;font-size:11px;padding:2px 8px;border-radius:10px;
+  background:var(--green);color:#fff;font-weight:600;}
+.cat-tag.purple{background:var(--purple);}
+.sel-badge{position:absolute;right:8px;top:8px;background:var(--pea);color:#0d1a3c;
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.cbody{padding:10px 12px 12px;}
+.ctitle{font-size:14px;font-weight:700;margin-bottom:3px;}
+.csub{font-size:11px;color:var(--txt-dim);margin-bottom:10px;}
+.cbtns{display:flex;gap:8px;}
+.btn-join{flex:1;background:var(--gold);color:#1c3470;border:0;border-radius:8px;padding:7px 0;font-size:12px;font-weight:700;}
+.btn-join.joined{background:var(--pea);color:#0d1a3c;}
+.btn-view{background:transparent;border:1px solid var(--line);color:var(--txt-dim);border-radius:8px;padding:7px 12px;font-size:12px;}
+.btn-view:hover{color:#fff;border-color:var(--gold);}
+.grid.list .card{flex-direction:row;align-items:center;}
+.grid.list .card .thumb{width:110px;flex:none;aspect-ratio:auto;height:88px;}
+.grid.list .cbody{flex:1;display:flex;align-items:center;gap:14px;}
+.grid.list .cbtns{margin-left:auto;}
+.grid-empty{grid-column:1/-1;text-align:center;color:var(--txt-dim);font-size:13px;
+  padding:44px 10px;background:rgba(0,0,0,.16);border:1px dashed var(--line);border-radius:12px;}
+
+.mask{position:fixed;inset:0;background:rgba(5,10,25,.75);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;}
+.mask[hidden]{display:none;}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:100%;max-width:560px;
+  max-height:88vh;overflow:auto;padding:18px;}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.modal-head h3{margin:0;font-size:16px;}
+.modal-close{background:transparent;border:0;color:var(--txt-dim);font-size:20px;line-height:1;}
+.modal-close:hover{color:#fff;}
+.m-thumb{width:100%;max-height:300px;object-fit:contain;background:#eef1f8;border-radius:10px;margin-bottom:12px;}
+.meta-row{display:grid;grid-template-columns:80px 1fr;gap:6px 12px;font-size:13px;line-height:1.8;}
+.meta-row .k{color:var(--txt-dim);}
+
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--gold);color:#1c3470;
+  padding:11px 22px;border-radius:9px;font-size:13px;font-weight:700;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.4);}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<!-- 原平台导航条：品牌 + 日期（公历/农历）+ 栏目 -->
+<header class="site-head">
+  <div class="head-row">
+    <div class="brand">
+      <div class="logo">窑</div>
+      <span>广西中和瓷纹样素材库与数字化平台</span>
+    </div>
+    <div class="date-box">
+      <div class="d1" id="dateLine"></div>
+      <div class="d2" id="lunarLine"></div>
+    </div>
+  </div>
+  <nav class="nav-row">
+    <a data-nav="首页" href="/index.html">首页</a>
+    <a data-nav="中和瓷简介" href="/pages/intro.html">中和瓷简介</a>
+    <a data-nav="知识图谱" href="/pages/knowledge.html">知识图谱</a>
+    <a data-nav="标本展示" href="/pages/specimen.html">标本展示</a>
+    <a class="active">基因库</a>
+    <a data-nav="智能体" href="/pages/agent.html">智能体</a>
+    <a data-nav="体验馆" href="/pages/experience.html">体验馆</a>
+    <a data-nav="创新坊" href="/pages/innovation.html">创新坊</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="libshell" id="libShell">
+    <div class="libbar">
+      <input type="text" placeholder="搜索纹样名称 / 编号 / 年代" data-role="search">
+      <span class="chip gene" title="中和窑纹样基因库">基因库</span>
+    </div>
+    <div class="grid" id="libGrid"></div>
+  </div>
+</div>
+
+<div class="mask" id="detailModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>纹样基因详情</h3>
+      <button class="modal-close" id="detailModalClose">✕</button>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script>
+let PATTERNS = [];
+let selected = null;
+const st = { query:"", cat:"所有", view:"grid" };
+
+function escapeHtml(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function imgUrl(p){ return p.image || p.thumb || ""; }
+function catClass(c){ return (c==="标本"||c==="效果图") ? "" : "purple"; }
+function toast(msg){
+  const old=document.querySelector(".toast"); if(old) old.remove();
+  const d=document.createElement("div"); d.className="toast"; d.textContent=msg;
+  document.body.appendChild(d); setTimeout(()=>d.remove(),2200);
+}
+function matchCat(p, cat){
+  if(cat==="所有" || cat==="基因库") return true;
+  if(cat==="标本")   return (p._imgSource||"") === "real";
+  if(cat==="效果图") return !!p.image;
+  if(cat==="全图")   return !!p.image;
+  return (p.category||"") === cat;
+}
+
+/* ==================== 日期与农历（原平台导航条右侧） ==================== */
+const LUNAR_INFO=[
+0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+0x0d520];
+const MONTH_CN=['正','二','三','四','五','六','七','八','九','十','十一','十二'];
+const DAY_CN=['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+  '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+  '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const STEMS='甲乙丙丁戊己庚辛壬癸', BRANCHES='子丑寅卯辰巳午未申酉戌亥', ZODIAC='鼠牛虎兔龙蛇马羊猴鸡狗猪';
+const WEEK_CN=['日','一','二','三','四','五','六'];
+
+function leapMonth(y){ return LUNAR_INFO[y-1900]&0xf; }
+function leapDays(y){ return leapMonth(y)? ((LUNAR_INFO[y-1900]&0x10000)?30:29) : 0; }
+function monthDays(y,m){ return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29; }
+function lYearDays(y){ let s=348; for(let i=0x8000;i>0x8;i>>=1) s+=(LUNAR_INFO[y-1900]&i)?1:0; return s+leapDays(y); }
+
+function toLunar(date){
+  let offset = Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) - Date.UTC(1900,0,31))/86400000);
+  let y=1900, temp=0;
+  for(y=1900; y<2101 && offset>0; y++){ temp=lYearDays(y); offset-=temp; }
+  if(offset<0){ offset+=temp; y--; }
+  const year=y, leap=leapMonth(year);
+  let isLeap=false, i=1, days=0;
+  for(i=1; i<13 && offset>0; i++){
+    if(leap>0 && i===leap+1 && !isLeap){ --i; isLeap=true; days=leapDays(year); }
+    else days=monthDays(year,i);
+    if(isLeap && i===leap+1) isLeap=false;
+    offset-=days;
+  }
+  if(offset===0 && leap>0 && i===leap+1){
+    if(isLeap) isLeap=false; else { isLeap=true; --i; }
+  }
+  if(offset<0){ offset+=days; --i; }
+  return {year, month:i, day:offset+1, isLeap};
+}
+
+function renderDate(){
+  const now = new Date();
+  const d1 = now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate()+" 星期"+WEEK_CN[now.getDay()];
+  const L = toLunar(now);
+  const gz = STEMS[(L.year-4)%10] + BRANCHES[(L.year-4)%12];
+  const d2 = gz+"年·"+ZODIAC[(L.year-4)%12]+(L.isLeap?"闰":"")+MONTH_CN[L.month-1]+"月"+DAY_CN[L.day-1];
+  document.getElementById("dateLine").textContent = d1;
+  document.getElementById("lunarLine").textContent = d2;
+}
+
+/* ==================== 基因库 ==================== */
+async function load(){
+  renderDate();
+  const db = await fetch("data/patterns.json").then(r=>r.json());
+  PATTERNS = db.patterns || [];
+  render();
+}
+
+function render(){
+  const q = st.query.trim();
+  const list = PATTERNS.filter(p=>{
+    if(q && [p.name,String(p.no),p.era,p.category,p.feature,p.meaning].join(" ").indexOf(q) < 0) return false;
+    return matchCat(p, st.cat);
+  });
+  const g = document.getElementById("libGrid");
+  g.className = "grid" + (st.view==="list" ? " list" : "");
+  g.innerHTML = list.length ? list.map(cardHTML).join("")
+    : `<div class="grid-empty">当前筛选条件下没有纹样，请切换标签或清空搜索关键词。</div>`;
+}
+
+function cardHTML(p){
+  const sel = selected && selected.no === p.no;
+  return `<div class="card${sel?' sel':''}" data-no="${p.no}">
+    <div class="thumb">
+      <img src="${imgUrl(p)}" alt="${escapeHtml(p.name)}" loading="lazy">
+      <div class="cat-tag ${catClass(p.category)}">${escapeHtml(p.category||'纹样')}</div>
+      ${sel?'<div class="sel-badge">已选</div>':''}
+    </div>
+    <div class="cbody">
+      <div>
+        <div class="ctitle">${String(p.no).padStart(2,'0')} ${escapeHtml(p.name)}</div>
+        <div class="csub">${escapeHtml(p.era||'')}</div>
+      </div>
+      <div class="cbtns">
+        <button class="btn-join${sel?' joined':''}" data-act="join" data-no="${p.no}">${sel?'✓ 已加入':'加入基因'}</button>
+        <button class="btn-view" data-act="view" data-no="${p.no}">查看</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openDetail(p){
+  document.getElementById("detailBody").innerHTML = `
+    <img class="m-thumb" src="${imgUrl(p)}" alt="${escapeHtml(p.name)}">
+    <div class="meta-row">
+      <div class="k">编号</div><div>${String(p.no).padStart(2,'0')}</div>
+      <div class="k">名称</div><div>${escapeHtml(p.name)}</div>
+      <div class="k">年代</div><div>${escapeHtml(p.era||'—')}</div>
+      <div class="k">类别</div><div>${escapeHtml(p.category||'—')}</div>
+      <div class="k">纹样特征</div><div>${escapeHtml(p.feature||'—')}</div>
+      <div class="k">寓意</div><div>${escapeHtml(p.meaning||'—')}</div>
+    </div>`;
+  document.getElementById("detailModal").hidden = false;
+}
+
+document.addEventListener("click", function(e){
+  const t = e.target;
+  const actBtn = t.closest("[data-act]");
+  if(actBtn){
+    const p = PATTERNS.find(x=>String(x.no)===String(actBtn.dataset.no));
+    if(!p) return;
+    if(actBtn.dataset.act === "view"){ openDetail(p); return; }
+    selected = p;               // 单选：直接替换
+    render();
+    toast("已加入基因：" + p.name + "（单选，仅保留 1 条）");
+    return;
+  }
+});
+document.addEventListener("input", function(e){
+  if(e.target.closest('.libbar [data-role="search"]')){ st.query = e.target.value; render(); }
+});
+document.getElementById("detailModalClose").onclick = ()=>{ document.getElementById("detailModal").hidden = true; };
+document.getElementById("detailModal").addEventListener("click", e=>{
+  if(e.target.id === "detailModal") e.target.hidden = true;
+});
+
+load();
+</script>
+</body>
+</html>

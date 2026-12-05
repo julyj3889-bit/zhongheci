@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- 场景一：青花大盘（深色底 + 青花瓷器件） -->
+  <defs>
+    <radialGradient id="bg1" cx="30%" cy="20%" r="110%">
+      <stop offset="0%" stop-color="#0e2436"/>
+      <stop offset="55%" stop-color="#091722"/>
+      <stop offset="100%" stop-color="#060f17"/>
+    </radialGradient>
+    <!-- 瓷面釉色：白中泛青 -->
+    <radialGradient id="glaze" cx="38%" cy="32%" r="80%">
+      <stop offset="0%" stop-color="#fdfffe"/>
+      <stop offset="55%" stop-color="#eef6f4"/>
+      <stop offset="88%" stop-color="#cfe4e2"/>
+      <stop offset="100%" stop-color="#a8c8c8"/>
+    </radialGradient>
+    <radialGradient id="glaze2" cx="40%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#f6fbfa"/>
+      <stop offset="70%" stop-color="#dcecea"/>
+      <stop offset="100%" stop-color="#a9c6c5"/>
+    </radialGradient>
+    <linearGradient id="bluep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f6fae"/>
+      <stop offset="100%" stop-color="#1c4a7e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg1)"/>
+  <!-- 底部微光，模拟展台 -->
+  <ellipse cx="1150" cy="640" rx="430" ry="60" fill="#0c2a3e" opacity="0.6"/>
+
+  <!-- ===== 主角：青花大盘 ===== -->
+  <g transform="translate(1150,430)">
+    <!-- 盘沿 -->
+    <circle r="330" fill="url(#glaze)"/>
+    <circle r="330" fill="none" stroke="#8fb9c9" stroke-width="3"/>
+    <circle r="306" fill="none" stroke="url(#bluep)" stroke-width="14" opacity="0.9"/>
+    <!-- 外圈缠枝带（简化宝相花） -->
+    <g fill="url(#bluep)" opacity="0.92">
+      <g id="motif12">
+        <path d="M0,-288 C10,-268 10,-252 0,-240 C-10,-252 -10,-268 0,-288 Z"/>
+        <circle cx="0" cy="-266" r="5" fill="#fdfffe"/>
+      </g>
+      <use href="#motif12" transform="rotate(30)"/><use href="#motif12" transform="rotate(60)"/>
+      <use href="#motif12" transform="rotate(90)"/><use href="#motif12" transform="rotate(120)"/>
+      <use href="#motif12" transform="rotate(150)"/><use href="#motif12" transform="rotate(180)"/>
+      <use href="#motif12" transform="rotate(210)"/><use href="#motif12" transform="rotate(240)"/>
+      <use href="#motif12" transform="rotate(270)"/><use href="#motif12" transform="rotate(300)"/>
+      <use href="#motif12" transform="rotate(330)"/>
+    </g>
+    <circle r="222" fill="none" stroke="#2f6fae" stroke-width="4" opacity="0.8"/>
+    <!-- 盘心主花：宝相花 -->
+    <g transform="translate(0,6)">
+      <circle r="96" fill="none" stroke="#2f6fae" stroke-width="5" opacity="0.85"/>
+      <g fill="url(#bluep)">
+        <g id="petal8">
+          <path d="M0,-14 C26,-40 26,-78 0,-98 C-26,-78 -26,-40 0,-14 Z"/>
+        </g>
+        <use href="#petal8" transform="rotate(45)"/><use href="#petal8" transform="rotate(90)"/>
+        <use href="#petal8" transform="rotate(135)"/><use href="#petal8" transform="rotate(180)"/>
+        <use href="#petal8" transform="rotate(225)"/><use href="#petal8" transform="rotate(270)"/>
+        <use href="#petal8" transform="rotate(315)"/>
+      </g>
+      <circle r="20" fill="#1c4a7e"/>
+      <circle r="9" fill="#fdfffe"/>
+      <!-- 叶蔓 -->
+      <g stroke="#2f6fae" stroke-width="5" fill="none" opacity="0.85" stroke-linecap="round">
+        <path d="M0,96 C40,120 80,118 108,96"/>
+        <path d="M0,96 C-40,120 -80,118 -108,96"/>
+        <path d="M96,0 C120,-32 122,-64 100,-92"/>
+        <path d="M-96,0 C-120,-32 -122,-64 -100,-92"/>
+      </g>
+    </g>
+    <!-- 釉面高光 -->
+    <path d="M-190,-210 A280,280 0 0,1 60,-272" fill="none" stroke="#ffffff" stroke-width="16" opacity="0.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===== 配角：青花小碗（左下） ===== -->
+  <g transform="translate(300,700)">
+    <path d="M-150,-40 C-140,50 -70,86 0,86 C70,86 140,50 150,-40 Z" fill="url(#glaze2)" stroke="#8fb9c9" stroke-width="2"/>
+    <ellipse cx="0" cy="-40" rx="150" ry="26" fill="#e8f2f1" stroke="#8fb9c9" stroke-width="2"/>
+    <path d="M-118,-34 C-104,36 -52,64 0,64 C52,64 104,36 118,-34" fill="none" stroke="#2f6fae" stroke-width="7" opacity="0.85"/>
+    <ellipse cx="0" cy="-40" rx="118" ry="18" fill="none" stroke="#2f6fae" stroke-width="4" opacity="0.7"/>
+    <circle cx="0" cy="-40" r="8" fill="url(#bluep)"/>
+    <path d="M-96,-6 A120,120 0 0,1 -20,-36" fill="none" stroke="#ffffff" stroke-width="8" opacity="0.55" stroke-linecap="round"/>
+  </g>
+
+  <!-- 点缀：散落瓷珠与光斑 -->
+  <circle cx="640" cy="300" r="5" fill="#3f7fae" opacity="0.6"/>
+  <circle cx="700" cy="760" r="7" fill="#3f7fae" opacity="0.45"/>
+  <circle cx="1500" cy="120" r="60" fill="#14405e" opacity="0.35"/>
+  <circle cx="160" cy="180" r="90" fill="#123348" opacity="0.3"/>
+</svg>

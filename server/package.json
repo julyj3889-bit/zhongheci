@@ -1,0 +1,13 @@
+{
+  "name": "guangxi-zhonghe-porcelain",
+  "version": "1.0.0",
+  "description": "广西中和瓷纹样素材库与数字化平台 - 响应式网站（含登录门禁与云端同步后端）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "adduser": "node scripts/adduser.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中和窑古瓷纹样AI文创设计智能体</title>
+<style>
+:root{
+  --navy:#1c3470;
+  --navy-deep:#0d1a3c;
+  --panel:#152a55;
+  --panel-soft:#1b3568;
+  --gold:#f5c518;
+  --blue:#2f6bff;
+  --blue-dark:#1f4fd8;
+  --pea:#8fc4a8;
+  --line:rgba(255,255,255,.14);
+  --txt:#e8eefb;
+  --txt-dim:#a9b8d8;
+  --green:#3bb273;
+  --purple:#8a6cd8;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+body{
+  margin:0;font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+  background:linear-gradient(180deg,#0d1a3c 0%,#101f45 100%);
+  color:var(--txt);min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;}
+
+/* ============ 原平台导航条（保留原有布局） ============ */
+.site-head{
+  background:#0b1a12;border-bottom:1px solid rgba(240,196,69,.25);
+  position:sticky;top:0;z-index:60;
+}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 26px 4px;}
+.brand{
+  display:flex;align-items:center;gap:11px;color:#f0c445;font-weight:700;
+  font-size:17px;letter-spacing:1px;white-space:nowrap;
+}
+.brand .logo{
+  width:36px;height:36px;border-radius:7px;flex:none;
+  background:linear-gradient(135deg,#f6d678,#d9a52e);color:#10241a;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;
+}
+.brand small{display:block;font-weight:400;font-size:11px;color:#cdb27a;letter-spacing:0;}
+.date-box{text-align:right;flex:none;}
+.date-box .d1{color:#f0c445;font-weight:700;font-size:15px;letter-spacing:.5px;}
+.date-box .d2{color:#cdb27a;font-size:11.5px;margin-top:3px;letter-spacing:.5px;}
+
+/* 第一行导航条：一级导航（所有页面常驻） */
+.nav-row{
+  display:flex;justify-content:center;align-items:center;gap:2px;
+  padding:2px 26px 8px;flex-wrap:wrap;
+}
+.nav-row a{
+  color:#e6c268;text-decoration:none;font-size:13.5px;padding:7px 15px;
+  border-radius:4px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.nav-row a:hover{color:#ffd76a;background:rgba(240,196,69,.1);}
+.nav-row a.active{background:#f0c445;color:#10241a;font-weight:700;}
+
+/* ============ 页面容器 ============ */
+.page{display:none;padding:22px 24px 40px;}
+.page.active{display:block;}
+
+/* ============ 首页 ============ */
+.home-hero{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px;
+  display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+}
+.home-hero h2{margin:0 0 10px;font-size:22px;}
+.home-hero p{margin:0 0 6px;color:var(--txt-dim);line-height:1.7;font-size:14px;}
+.home-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px;}
+.home-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;
+  cursor:pointer;transition:.2s;
+}
+.home-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.home-card h3{margin:0 0 8px;font-size:16px;}
+.home-card p{margin:0;color:var(--txt-dim);font-size:13px;line-height:1.6;}
+
+/* ============ 基因库（独立页 + 弹窗共用） ============ */
+.libshell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.22);}
+.libbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.libbar input[type=text]{
+  background:var(--navy-deep);border:1px solid var(--line);color:var(--txt);
+  border-radius:8px;padding:8px 12px;font-size:13px;width:220px;font-family:inherit;
+}
+.chip{
+  background:var(--navy-deep);border:1px solid var(--line);color:var(--txt-dim);
+  padding:6px 14px;border-radius:16px;font-size:12px;
+}
+.chip.active{background:var(--gold);color:#1c3470;border-color:var(--gold);font-weight:700;}
+.chip.gene{background:rgba(245,197,24,.18);color:var(--gold);border-color:var(--gold);}
+.res-count{margin-left:auto;color:var(--txt-dim);font-size:12px;}
+.viewbtn{background:var(--navy-deep);border:1px solid var(--line);color:var(--txt-dim);
+  padding:6px 12px;border-radius:8px;font-size:12px;}
+.viewbtn.active{background:var(--pea);color:#0d1a3c;font-weight:700;border-color:var(--pea);}
+.selcount{background:rgba(143,196,168,.15);border:1px solid var(--pea);color:var(--pea);
+  padding:6px 14px;border-radius:16px;font-size:12px;font-weight:700;}
+.grid-empty{
+  grid-column:1/-1;text-align:center;color:var(--txt-dim);font-size:13px;
+  padding:44px 10px;background:rgba(0,0,0,.16);border:1px dashed var(--line);border-radius:12px;
+}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.grid.list{grid-template-columns:1fr;gap:10px;}
+/* 规范：智能体「收集样本」弹窗为网格布局，一行 2 张卡片（单选） */
+#modalGrid{grid-template-columns:repeat(2,1fr);}
+#modalGrid.list{grid-template-columns:1fr;}
+.card{
+  position:relative;background:var(--panel-soft);border:2px solid transparent;border-radius:14px;
+  overflow:hidden;transition:.22s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.card:hover{border-color:rgba(245,197,24,.65);transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.38);}
+.card.sel{border-color:var(--pea);box-shadow:0 0 0 3px rgba(143,196,168,.22);}
+.card .thumb{position:relative;aspect-ratio:1/1;background:#eef1f8;overflow:hidden;}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+.card:hover .thumb img{transform:scale(1.07);}
+.sel-badge{
+  position:absolute;right:8px;top:8px;background:var(--pea);color:#0d1a3c;
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.cat-tag{
+  position:absolute;left:8px;top:8px;font-size:11px;padding:2px 8px;border-radius:10px;
+  background:var(--green);color:#fff;font-weight:600;
+}
+.cat-tag.purple{background:var(--purple);}
+.cbody{padding:10px 12px 12px;}
+.ctitle{font-size:14px;font-weight:700;margin-bottom:3px;}
+.csub{font-size:11px;color:var(--txt-dim);margin-bottom:10px;}
+.cbtns{display:flex;gap:8px;}
+.btn-join{
+  flex:1;background:var(--gold);color:#1c3470;border:0;border-radius:8px;padding:7px 0;
+  font-size:12px;font-weight:700;
+}
+.btn-join.joined{background:var(--pea);color:#0d1a3c;}
+.btn-view{
+  background:transparent;border:1px solid var(--line);color:var(--txt-dim);
+  border-radius:8px;padding:7px 12px;font-size:12px;
+}
+.btn-view:hover{color:#fff;border-color:var(--gold);}
+.grid.list .card{flex-direction:row;align-items:center;}
+.grid.list .card .thumb{width:110px;flex:none;aspect-ratio:auto;height:88px;}
+.grid.list .cbody{flex:1;display:flex;align-items:center;gap:14px;}
+.grid.list .cbtns{margin-left:auto;}
+
+/* ============ 智能体页 ============ */
+.agent-layout{display:flex;gap:18px;align-items:flex-start;}
+.agent-main{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;}
+.agent-side{width:250px;flex:none;display:flex;flex-direction:column;gap:12px;}
+.side-title{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;font-size:13px;font-weight:700;color:var(--gold);
+  text-align:center;letter-spacing:1px;
+}
+@media(max-width:1200px){
+  .agent-layout{flex-direction:column;}
+  .agent-side{width:100%;}
+}
+
+/* 主面板双列：左列(选项+基因参考图+提示词+按钮) : 右列(生成结果) = 1 : 2 */
+.panel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:start;}
+@media(max-width:1100px){.panel-grid{grid-template-columns:1fr;}}
+
+/* 选项区（左列，纵向展示） */
+.opt-col{display:flex;flex-direction:column;gap:14px;margin-bottom:16px;}
+.opt-group{display:flex;flex-direction:column;gap:7px;}
+.opt-group > label.lbl{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.opt-line{display:flex;gap:12px;flex-wrap:wrap;}
+.opt-line.vert{flex-direction:column;align-items:flex-start;gap:7px;}
+.opt-line label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt);cursor:pointer;}
+.opt-hint{font-size:11px;color:var(--txt-dim);line-height:1.6;}
+.opt-line input[type=radio],.opt-line input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;}
+select#productSel{
+  background:var(--navy-deep);border:1px solid var(--line);color:var(--txt);
+  border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer;
+}
+
+/* 虚线框：基因参考图（左） / 生成结果（右，占比更大） */
+.dbox{
+  border:2px dashed rgba(255,255,255,.32);border-radius:12px;padding:14px;
+  min-height:300px;display:flex;flex-direction:column;background:rgba(0,0,0,.12);
+}
+.dbox.result{min-height:560px;}
+.mode-badge{font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font-weight:600;}
+.mode-badge.ai{color:#0f7a45;background:#e6f6ed;border-color:#bfe6d2;}
+.mode-badge.demo{color:#8a5a1a;background:#fdf3e3;border-color:#f0dcb4;}
+.dbox-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.dbox-head .dbox-title{margin-bottom:0;}
+.btn-dl{
+  background:transparent;border:1px solid var(--pea);color:var(--pea);
+  border-radius:8px;padding:5px 14px;font-size:12px;font-weight:600;text-decoration:none;
+}
+.btn-dl:hover{background:rgba(143,196,168,.15);}
+.dbox-title{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:10px;}
+.dbox-ph{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;color:var(--txt-dim);cursor:pointer;text-align:center;padding:10px;
+}
+.dbox-ph:hover{color:#fff;}
+.dbox-ph .ico{font-size:34px;opacity:.6;}
+.dbox-ph .btn-collect{
+  background:var(--gold);color:#1c3470;border:0;border-radius:8px;padding:8px 16px;
+  font-size:12px;font-weight:700;margin-top:4px;
+}
+.reffill{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.reffill img{
+  width:100%;max-height:260px;object-fit:contain;background:#eef1f8;
+  border-radius:10px;border:1px solid var(--line);
+}
+.reffill .rname{font-size:13px;font-weight:700;}
+.reffill .rmeta{font-size:11px;color:var(--txt-dim);text-align:center;}
+.btn-recollect{
+  background:transparent;border:1px solid var(--gold);color:var(--gold);
+  border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;
+}
+#resultImg{
+  width:100%;max-height:620px;object-fit:contain;background:var(--navy-deep);
+  border-radius:10px;border:1px solid var(--line);
+}
+.gen-time{
+  display:flex;justify-content:space-between;gap:10px;margin-top:10px;
+  background:var(--navy-deep);border:1px solid var(--line);border-radius:8px;
+  padding:9px 12px;font-size:12px;color:var(--txt-dim);
+}
+.gen-time b{color:var(--txt);font-weight:400;}
+.checklist{margin-top:10px;background:var(--navy-deep);border:1px solid var(--line);
+  border-radius:8px;padding:8px 12px;font-size:12px;color:var(--txt-dim);}
+.checklist summary{cursor:pointer;color:var(--gold);user-select:none;}
+.checklist ul{margin:8px 0 2px;padding-left:18px;line-height:1.9;}
+.checklist li.bad{color:#e08a8a;}
+.loading-txt{color:var(--gold);font-size:13px;text-align:center;line-height:1.7;}
+
+/* 生成提示词 */
+.prompt-wrap{margin-top:16px;}
+.prompt-wrap label.lbl{display:block;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:7px;}
+#promptInput{
+  width:100%;min-height:88px;background:var(--navy-deep);border:1px solid var(--line);
+  color:var(--txt);border-radius:10px;padding:12px;font-size:13px;line-height:1.7;
+  font-family:inherit;resize:vertical;
+}
+#promptInput:focus{outline:1px solid var(--gold);}
+.gen-btn{
+  width:100%;margin-top:16px;background:var(--blue);color:#fff;border:0;border-radius:10px;
+  padding:14px;font-size:15px;font-weight:700;letter-spacing:1px;transition:.2s;
+}
+.gen-btn:hover:not(:disabled){background:var(--blue-dark);}
+.gen-btn:disabled{background:#3c4560;color:#8b93a8;cursor:not-allowed;}
+
+/* 右侧边栏 */
+.side-btn{
+  background:var(--panel);border:1px solid var(--line);color:var(--txt);
+  border-radius:10px;padding:12px;font-size:13px;font-weight:600;text-align:left;
+  display:flex;align-items:center;gap:10px;
+}
+.side-btn:hover{border-color:var(--gold);color:var(--gold);}
+.side-btn .ic{font-size:16px;}
+.sid{
+  background:var(--navy-deep);border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;font-size:12px;color:var(--txt-dim);
+}
+.sid b{color:var(--pea);font-weight:700;letter-spacing:.5px;}
+.result-msg{
+  background:rgba(0,0,0,.2);border:1px dashed var(--line);border-radius:10px;
+  padding:12px;font-size:12px;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+}
+.refusal{
+  background:rgba(220,80,80,.12);border:1px solid #d05050;color:#ffb3b3;
+  padding:10px;border-radius:9px;font-size:12px;line-height:1.7;
+}
+.triage{
+  background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.5);color:#f0dfa8;
+  padding:10px;border-radius:9px;font-size:12px;line-height:1.7;
+}
+
+/* ============ 弹窗 ============ */
+.mask{
+  position:fixed;inset:0;background:rgba(5,10,25,.75);z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.mask[hidden]{display:none;}
+.modal{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  width:100%;max-width:1080px;max-height:88vh;overflow:auto;padding:18px;
+}
+.modal.sm{max-width:560px;}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.modal-head h3{margin:0;font-size:16px;}
+.modal-close{background:transparent;border:0;color:var(--txt-dim);font-size:20px;line-height:1;}
+.modal-close:hover{color:#fff;}
+.m-thumb{
+  width:100%;max-height:280px;object-fit:contain;background:#eef1f8;
+  border-radius:10px;margin-bottom:12px;
+}
+.meta-row{display:grid;grid-template-columns:80px 1fr;gap:6px 12px;font-size:13px;line-height:1.8;}
+.meta-row .k{color:var(--txt-dim);}
+.hist-item{
+  background:var(--navy-deep);border:1px solid var(--line);border-radius:9px;padding:10px;
+  margin-bottom:9px;cursor:pointer;display:flex;gap:10px;align-items:center;
+}
+.hist-item:hover{border-color:var(--gold);}
+.hist-item img{width:52px;height:52px;object-fit:cover;border-radius:7px;flex:none;}
+.hist-item .ht{font-size:12px;font-weight:700;}
+.hist-item .hs{font-size:11px;color:var(--txt-dim);}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translateX(-50%);
+  background:var(--gold);color:#1c3470;padding:11px 22px;border-radius:9px;
+  font-size:13px;font-weight:700;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.4);
+}
+.note{
+  background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.35);
+  padding:10px 14px;border-radius:9px;font-size:12px;color:#f0dfa8;margin-bottom:14px;line-height:1.7;
+}
+</style>
+</head>
+<body>
+
+<!-- 原平台导航条：品牌 + 日期（公历/农历） + 两行导航 -->
+<header class="site-head">
+  <div class="head-row">
+    <div class="brand">
+      <div class="logo">窑</div>
+      <div>广西中和瓷纹样素材库与数字化平台<small>Zhonghe Kiln · Pattern Gene AI Agent</small></div>
+    </div>
+    <div class="date-box">
+      <div class="d1" id="dateLine"></div>
+      <div class="d2" id="lunarLine"></div>
+    </div>
+  </div>
+
+  <!-- 第一行导航条：一级导航（所有页面常驻） -->
+  <nav class="nav-row" id="navRow">
+    <a data-page="home">首页</a>
+    <a data-page="stub" data-stub="中和瓷简介">中和瓷简介</a>
+    <a data-page="stub" data-stub="知识图谱">知识图谱</a>
+    <a data-page="stub" data-stub="标本展示">标本展示</a>
+    <a data-page="library">基因库</a>
+    <a data-page="agent" class="active">智能体</a>
+    <a data-page="expo">体验馆</a>
+    <a data-page="stub" data-stub="创新坊">创新坊</a>
+  </nav>
+</header>
+
+<!-- ==================== 首页 ==================== -->
+<section class="page" id="page-home">
+  <div class="home-hero">
+    <div style="flex:1;min-width:280px;">
+      <h2>中和窑古瓷纹样 · AI 文创设计智能体</h2>
+      <p>内置《纹样基因》知识库 29 条中和窑古瓷纹样（编号 / 名称 / 年代 / 纹样特征 / 寓意），元数据只读、纹样本体造型不可改动。</p>
+      <p id="heroRule">纹样元数据只读；生成时纹样的演绎方式按当前站点规则执行。</p>
+    </div>
+  </div>
+  <div class="home-cards">
+    <div class="home-card" data-go="library">
+      <h3>🧬 中和窑基因库</h3>
+      <p>29 条纹样基因网格，一行 4 卡片，单选模式。可搜索、切换视图、查看详情与加入基因。</p>
+    </div>
+    <div class="home-card" data-go="agent">
+      <h3>✨ 中和窑智能体</h3>
+      <p>收集 1 条纹样基因 → 填写生成提示词 → 一键生成文创效果图与全套文字方案（4 部分）。</p>
+    </div>
+    <div class="home-card" data-go="expo">
+      <h3>🏺 中和窑体验馆</h3>
+      <p>查看已生成的文创成品与纹样应用场景示例。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 基因库（独立页） ==================== -->
+<section class="page" id="page-library">
+  <div class="libshell" id="libShell">
+    <div class="libbar">
+      <input type="text" placeholder="搜索纹样名称 / 编号 / 年代" data-role="search">
+      <button class="chip active" data-role="cat" data-cat="所有" title="全部纹样基因">所有</button>
+      <button class="chip" data-role="cat" data-cat="标本" title="纹样本体标本图（自《纹样基因》提取的原始纹样图）">标本</button>
+      <button class="chip" data-role="cat" data-cat="效果图" title="可用于生成文创效果图的纹样（效果图在智能体生成）">效果图</button>
+      <button class="chip" data-role="cat" data-cat="全图" title="完整纹样图">全图</button>
+      <button class="chip gene" data-role="cat" data-cat="基因库" title="基因库全部条目">基因库</button>
+      <span class="selcount">选择基因 <b data-role="selnum">0</b>/1（单选）</span>
+      <button class="viewbtn active" data-role="view" data-view="grid">网格</button>
+      <button class="viewbtn" data-role="view" data-view="list">列表</button>
+      <span class="res-count" data-role="count">0 条结果</span>
+    </div>
+    <div class="grid" id="libGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== 智能体 ==================== -->
+<section class="page active" id="page-agent">
+  <div class="agent-layout">
+    <!-- 左侧：AI设计主面板（左列 1 : 右列 2） -->
+    <div class="agent-main">
+      <div id="sub-design">
+        <div class="panel-grid">
+
+          <!-- 左列：基因参考图 + 生成提示词 + 开始生成（产品品类由生成提示词智能识别） -->
+          <div class="panel-left">
+            <div class="dbox">
+              <div class="dbox-title">基因参考图（最多可选1张）</div>
+              <div id="refPh" class="dbox-ph" data-act="collect">
+                <div class="ico">🧬</div>
+                <div>暂无基因，点击收集样本</div>
+                <button class="btn-collect" data-act="collect">点击收集样本</button>
+              </div>
+              <div id="refFill" class="reffill" hidden>
+                <img id="refImg" src="" alt="基因参考图">
+                <div class="rname" id="refName"></div>
+                <div class="rmeta" id="refMeta"></div>
+                <button class="btn-recollect" data-act="collect">重新收集样本</button>
+              </div>
+            </div>
+
+            <div class="prompt-wrap">
+              <label class="lbl">生成提示词</label>
+              <textarea id="promptInput"></textarea>
+            </div>
+
+            <button class="gen-btn" id="genBtn" disabled>开始生成</button>
+          </div>
+
+          <!-- 右列：生成结果（大图，占比 = 基因参考图 + 提示词） -->
+          <div class="dbox result">
+            <div class="dbox-head">
+              <div class="dbox-title">生成结果</div>
+              <span id="resultMode" class="mode-badge" hidden></span>
+              <a class="btn-dl" id="resultDownload" href="" download hidden>⬇ 下载</a>
+            </div>
+            <div id="resultPh" class="dbox-ph">
+              <div class="ico">🖼️</div>
+              <div>等待生成结果，输入提示词后点击生成</div>
+            </div>
+            <div id="resultLoading" class="loading-txt" hidden>
+              AI 正在把选中的纹样重新演绎成产品设计图，约需 30～90 秒，请稍候……
+            </div>
+            <div id="resultMsg" class="result-msg" hidden></div>
+            <div id="resultFill" hidden>
+              <img id="resultImg" src="" alt="文创成品效果图">
+              <details class="checklist" id="resultChecklist" hidden>
+                <summary>生成前核对清单（已全部通过）</summary>
+                <ul id="checklistItems"></ul>
+              </details>
+              <div class="gen-time"><span>生成时间</span><b id="resultTime">—</b></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="sub-other" hidden>
+        <div class="note" id="subOtherTitle">AI中和瓷场景</div>
+        <div style="color:var(--txt-dim);font-size:13px;line-height:1.9;padding:30px 10px;text-align:center;">
+          该模块正在建设中。<br>当前可用模块为「AI中和瓷设计」，可完成：收集纹样基因 → 填写提示词 → 生成文创效果图。
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：智能体状态侧边栏（仅状态，无会话面板） -->
+    <aside class="agent-side">
+      <div class="side-title">智能体状态</div>
+      <button class="side-btn" id="btnHistory"><span class="ic">🗂️</span>历史会话</button>
+      <button class="side-btn" id="btnNew"><span class="ic">➕</span>新建会话</button>
+      <button class="side-btn" id="btnReset"><span class="ic">🔄</span>重置智能体</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== 原平台其它栏目占位页 ==================== -->
+<section class="page" id="page-stub">
+  <div class="libshell" style="text-align:center;padding:60px 20px;">
+    <div style="font-size:30px;margin-bottom:12px;">🏺</div>
+    <div id="stubTitle" style="font-size:18px;font-weight:700;margin-bottom:10px;">栏目</div>
+    <div style="color:var(--txt-dim);font-size:13px;line-height:1.9;">
+      该栏目属于原平台内容，本原型仅保留一级导航入口与布局。<br>
+      当前可测试栏目为「基因库」与「智能体」。
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 体验馆 ==================== -->
+<section class="page" id="page-expo">
+  <div class="libshell">
+    <div class="libbar"><span class="selcount">中和窑体验馆</span><span class="res-count" id="expoCount">0 件成品</span></div>
+    <div id="expoEmpty" style="color:var(--txt-dim);font-size:13px;text-align:center;padding:40px 10px;line-height:1.9;">
+      还没有生成记录。<br>请到「中和窑智能体」收集纹样基因并生成文创成品，成品会自动出现在这里。
+    </div>
+    <div class="grid" id="expoGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== 基因库弹窗 ==================== -->
+<div class="mask" id="libModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>中和窑纹样基因库（单选，一次仅选 1 条）</h3>
+      <button class="modal-close" id="libModalClose">✕</button>
+    </div>
+    <div class="libshell" id="modalShell" style="border:0;padding:0;background:transparent;">
+      <div class="libbar">
+        <input type="text" placeholder="搜索纹样名称 / 编号 / 年代" data-role="search">
+        <button class="chip active" data-role="cat" data-cat="所有" title="全部纹样基因">所有</button>
+        <button class="chip" data-role="cat" data-cat="标本" title="纹样本体标本图（自《纹样基因》提取的原始纹样图）">标本</button>
+        <button class="chip" data-role="cat" data-cat="效果图" title="可用于生成文创效果图的纹样（效果图在智能体生成）">效果图</button>
+        <button class="chip" data-role="cat" data-cat="全图" title="完整纹样图">全图</button>
+        <button class="chip gene" data-role="cat" data-cat="基因库" title="基因库全部条目">基因库</button>
+        <span class="selcount">选择基因 <b data-role="selnum">0</b>/1（单选）</span>
+        <button class="viewbtn active" data-role="view" data-view="grid">网格</button>
+        <button class="viewbtn" data-role="view" data-view="list">列表</button>
+        <span class="res-count" data-role="count">0 条结果</span>
+      </div>
+      <div class="grid" id="modalGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 详情弹窗 ==================== -->
+<div class="mask" id="detailModal" hidden>
+  <div class="modal sm">
+    <div class="modal-head">
+      <h3>纹样基因详情</h3>
+      <button class="modal-close" id="detailModalClose">✕</button>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- ==================== 历史会话弹窗 ==================== -->
+<div class="mask" id="historyModal" hidden>
+  <div class="modal sm">
+    <div class="modal-head">
+      <h3>历史会话</h3>
+      <button class="modal-close" id="historyModalClose">✕</button>
+    </div>
+    <div id="historyBody"></div>
+  </div>
+</div>
+
+<script>
+/* ==================== 基础 ==================== */
+const API = "https://zhonghe-agent.app.workbuddy.host";
+let PATTERNS = [];
+let state = { selected:null, history:[], expo:[] };
+
+let DEFAULT_PROMPT = "请描述要生成的文创产品：产品品类、形状、颜色，以及纹样如何融入（环绕/局部/边缘/铺底），例如：生成一个正方形的绿色书签，让纹样融入书签。";
+
+const gridState = {
+  libShell:{query:"", cat:"所有", view:"grid"},
+  modalShell:{query:"", cat:"所有", view:"grid"}
+};
+
+function escapeHtml(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function imgUrl(p){
+  if(!p || !p.image) return "";
+  return p.image.startsWith("http") ? p.image : (API + "/" + p.image);
+}
+function thumbUrl(p){
+  if(!p) return "";
+  const t = p.thumb || p.image;
+  if(!t) return "";
+  return t.startsWith("http") ? t : (API + "/" + t);
+}
+function catClass(c){
+  return (c==="标本"||c==="效果图") ? "" : "purple";
+}
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function toast(msg){
+  const old=document.querySelector(".toast");
+  if(old) old.remove();
+  const d=document.createElement("div");
+  d.className="toast"; d.textContent=msg;
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(), 2400);
+}
+async function getJSON(url){
+  let r;
+  try{ r = await fetch(API+url); }
+  catch(e){ throw new Error("服务连接中断，请检查服务是否已启动后重试"); }
+  if(!r.ok) throw new Error("服务返回错误状态 " + r.status);
+  try{ return await r.json(); }
+  catch(e){ throw new Error("服务暂时无响应，请稍后重试"); }
+}
+async function postJSON(url, obj){
+  let r;
+  try{
+    r = await fetch(API+url, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(obj)
+    });
+  }catch(e){ throw new Error("服务连接中断，请检查服务是否已启动后重试"); }
+  try{ return await r.json(); }
+  catch(e){ throw new Error("服务暂时无响应，请稍后重试"); }
+}
+
+/* ==================== 纹样库加载与渲染 ==================== */
+async function loadPatterns(){
+  const db = await getJSON("/api/patterns");
+  PATTERNS = db.patterns || [];
+  if(db.defaultPrompt){
+    DEFAULT_PROMPT = db.defaultPrompt;
+    const ta = document.getElementById("promptInput");
+    if(ta && !ta.value.trim()) ta.value = DEFAULT_PROMPT;
+  }
+  if(db.genModeNote){
+    const hr = document.getElementById("heroRule");
+    if(hr) hr.textContent = db.genModeNote;
+  }
+  renderGeneGrid(document.getElementById("libGrid"));
+  renderGeneGrid(document.getElementById("modalGrid"));
+}
+
+/* 标签栏筛选映射（沿用规范标签名：所有 / 标本 / 效果图 / 全图 / 基因库） */
+function matchCat(p, cat){
+  if(cat === "所有" || cat === "基因库") return true;          // 全部条目
+  if(cat === "标本")   return (p._imgSource || "") === "real"; // 纹样本体标本图
+  if(cat === "效果图") return !!p.image;                       // 可用于生成效果图的纹样
+  if(cat === "全图")   return !!p.image;                       // 完整纹样图
+  return (p.category || "") === cat;
+}
+
+function renderGeneGrid(container){
+  if(!container) return;
+  const shell = container.closest(".libshell");
+  const st = gridState[shell.id];
+  const q = (st.query||"").trim();
+  const list = PATTERNS.filter(p=>{
+    if(q){
+      const hay = [p.name, String(p.no), p.era, p.category, p.feature, p.meaning].join(" ");
+      if(hay.indexOf(q) < 0) return false;
+    }
+    if(!matchCat(p, st.cat)) return false;
+    return true;
+  });
+  const cntEl = shell.querySelector('[data-role="count"]');
+  if(cntEl) cntEl.textContent = list.length + " 条结果";
+  const selEl = shell.querySelector('[data-role="selnum"]');
+  if(selEl) selEl.textContent = state.selected ? 1 : 0;
+  container.className = "grid" + (st.view==="list" ? " list" : "");
+  container.innerHTML = list.length
+    ? list.map(cardHTML).join("")
+    : `<div class="grid-empty">当前筛选条件下没有纹样，请切换标签或清空搜索关键词。</div>`;
+}
+
+function cardHTML(p){
+  const sel = state.selected && state.selected.no === p.no;
+  return `<div class="card${sel?' sel':''}" data-no="${p.no}">
+    <div class="thumb">
+      <img src="${thumbUrl(p)}" alt="${escapeHtml(p.name)}" loading="lazy">
+      <div class="cat-tag ${catClass(p.category)}">${escapeHtml(p.category||'纹样')}</div>
+      ${sel?'<div class="sel-badge">已选</div>':''}
+    </div>
+    <div class="cbody">
+      <div>
+        <div class="ctitle">${String(p.no).padStart(2,'0')} ${escapeHtml(p.name)}</div>
+        <div class="csub">${escapeHtml(p.era||'')}</div>
+      </div>
+      <div class="cbtns">
+        <button class="btn-join${sel?' joined':''}" data-act="join" data-no="${p.no}">${sel?'✓ 已加入':'加入基因'}</button>
+        <button class="btn-view" data-act="view" data-no="${p.no}">查看</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAllGrids(){
+  renderGeneGrid(document.getElementById("libGrid"));
+  renderGeneGrid(document.getElementById("modalGrid"));
+}
+
+/* 单选：选中新的自动替换旧的 */
+function selectPattern(p){
+  state.selected = p;
+  renderAllGrids();
+  updateRefArea();
+  updateGenBtn();
+  return p;
+}
+
+function findPattern(no){
+  return PATTERNS.find(p => String(p.no) === String(no));
+}
+
+/* ==================== 基因库交互（独立页 + 弹窗） ==================== */
+document.addEventListener("click", function(e){
+  const t = e.target;
+
+  /* 卡片按钮 */
+  const actBtn = t.closest("[data-act='join'], [data-act='view']");
+  if(actBtn){
+    const no = actBtn.dataset.no;
+    const p = findPattern(no);
+    if(!p) return;
+    if(actBtn.dataset.act === "view"){ openDetail(p); return; }
+    // 加入基因（单选）
+    const inModal = !!actBtn.closest("#modalShell");
+    state.selected = p;              // 单选：直接替换
+    renderAllGrids();
+    updateRefArea();
+    updateGenBtn();
+    if(inModal){
+      closeLibModal();
+      toast("已收集基因：" + p.name + "（仅保留 1 条）");
+    }else{
+      toast("已加入基因：" + p.name + "（单选，已替换原选中项）");
+    }
+    return;
+  }
+
+  /* 收集样本 */
+  const collect = t.closest("[data-act='collect']");
+  if(collect){ openLibModal(); return; }
+
+  /* 分类 chip */
+  const chip = t.closest('.libbar [data-role="cat"]');
+  if(chip){
+    const shell = chip.closest(".libshell");
+    gridState[shell.id].cat = chip.dataset.cat;
+    shell.querySelectorAll('[data-role="cat"]').forEach(c=>c.classList.remove("active"));
+    chip.classList.add("active");
+    renderGeneGrid(shell.querySelector(".grid"));
+    return;
+  }
+
+  /* 视图切换 */
+  const vb = t.closest('.libbar [data-role="view"]');
+  if(vb){
+    const shell = vb.closest(".libshell");
+    gridState[shell.id].view = vb.dataset.view;
+    shell.querySelectorAll('[data-role="view"]').forEach(c=>c.classList.remove("active"));
+    vb.classList.add("active");
+    renderGeneGrid(shell.querySelector(".grid"));
+    return;
+  }
+
+  /* 首页快捷入口 */
+  const go = t.closest("[data-go]");
+  if(go){ switchPage(go.dataset.go); return; }
+});
+
+document.addEventListener("input", function(e){
+  const s = e.target.closest('.libbar [data-role="search"]');
+  if(s){
+    const shell = s.closest(".libshell");
+    gridState[shell.id].query = s.value;
+    renderGeneGrid(shell.querySelector(".grid"));
+  }
+});
+
+/* ==================== 基因参考图区域 ==================== */
+function updateRefArea(){
+  const ph = document.getElementById("refPh");
+  const fill = document.getElementById("refFill");
+  const p = state.selected;
+  if(p){
+    ph.hidden = true; fill.hidden = false;
+    document.getElementById("refImg").src = imgUrl(p);
+    document.getElementById("refName").textContent = p.name;
+    document.getElementById("refMeta").textContent =
+      `${String(p.no).padStart(2,'0')} 号 · ${p.era||''} · ${p.category||''}`;
+  }else{
+    ph.hidden = false; fill.hidden = true;
+  }
+  updateGenBtn();
+}
+
+/* ==================== 弹窗控制 ==================== */
+function openLibModal(){
+  document.getElementById("libModal").hidden = false;
+  renderGeneGrid(document.getElementById("modalGrid"));
+}
+function closeLibModal(){ document.getElementById("libModal").hidden = true; }
+function openDetail(p){
+  document.getElementById("detailBody").innerHTML = `
+    <img class="m-thumb" src="${imgUrl(p)}" alt="${escapeHtml(p.name)}">
+    <div class="meta-row">
+      <div class="k">编号</div><div>${String(p.no).padStart(2,'0')}</div>
+      <div class="k">名称</div><div>${escapeHtml(p.name)}</div>
+      <div class="k">年代</div><div>${escapeHtml(p.era||'—')}</div>
+      <div class="k">类别</div><div>${escapeHtml(p.category||'—')}</div>
+      <div class="k">纹样特征</div><div>${escapeHtml(p.feature||'—')}</div>
+      <div class="k">寓意</div><div>${escapeHtml(p.meaning||'—')}</div>
+    </div>`;
+  document.getElementById("detailModal").hidden = false;
+}
+document.getElementById("libModalClose").onclick = closeLibModal;
+document.getElementById("detailModalClose").onclick = ()=>{ document.getElementById("detailModal").hidden = true; };
+document.getElementById("historyModalClose").onclick = ()=>{ document.getElementById("historyModal").hidden = true; };
+document.querySelectorAll(".mask").forEach(m=>{
+  m.addEventListener("click", e=>{ if(e.target === m) m.hidden = true; });
+});
+
+/* ==================== 日期与农历（原平台导航条右侧） ==================== */
+const LUNAR_INFO=[
+0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+0x0d520];
+const MONTH_CN=['正','二','三','四','五','六','七','八','九','十','十一','十二'];
+const DAY_CN=['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+  '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+  '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const STEMS='甲乙丙丁戊己庚辛壬癸', BRANCHES='子丑寅卯辰巳午未申酉戌亥', ZODIAC='鼠牛虎兔龙蛇马羊猴鸡狗猪';
+const WEEK_CN=['日','一','二','三','四','五','六'];
+
+function leapMonth(y){ return LUNAR_INFO[y-1900]&0xf; }
+function leapDays(y){ return leapMonth(y)? ((LUNAR_INFO[y-1900]&0x10000)?30:29) : 0; }
+function monthDays(y,m){ return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29; }
+function lYearDays(y){ let s=348; for(let i=0x8000;i>0x8;i>>=1) s+=(LUNAR_INFO[y-1900]&i)?1:0; return s+leapDays(y); }
+
+function toLunar(date){
+  let offset = Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) - Date.UTC(1900,0,31))/86400000);
+  let y=1900, temp=0;
+  for(y=1900; y<2101 && offset>0; y++){ temp=lYearDays(y); offset-=temp; }
+  if(offset<0){ offset+=temp; y--; }
+  const year=y, leap=leapMonth(year);
+  let isLeap=false, i=1, days=0;
+  for(i=1; i<13 && offset>0; i++){
+    if(leap>0 && i===leap+1 && !isLeap){ --i; isLeap=true; days=leapDays(year); }
+    else days=monthDays(year,i);
+    if(isLeap && i===leap+1) isLeap=false;
+    offset-=days;
+  }
+  if(offset===0 && leap>0 && i===leap+1){
+    if(isLeap) isLeap=false; else { isLeap=true; --i; }
+  }
+  if(offset<0){ offset+=days; --i; }
+  return {year, month:i, day:offset+1, isLeap};
+}
+
+function renderDate(){
+  const now = new Date();
+  const d1 = now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate()+" 星期"+WEEK_CN[now.getDay()];
+  const L = toLunar(now);
+  const gz = STEMS[(L.year-4)%10] + BRANCHES[(L.year-4)%12];
+  const d2 = gz+"年·"+ZODIAC[(L.year-4)%12]+(L.isLeap?"闰":"")+MONTH_CN[L.month-1]+"月"+DAY_CN[L.day-1];
+  document.getElementById("dateLine").textContent = d1;
+  document.getElementById("lunarLine").textContent = d2;
+}
+
+/* ==================== 一级导航切换 ==================== */
+function switchPage(name, stubName){
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active", s.id==="page-"+name));
+  document.querySelectorAll("#navRow a").forEach(a=>{
+    const on = name === "stub" ? (a.dataset.stub === stubName) : (a.dataset.page === name);
+    a.classList.toggle("active", !!on);
+  });
+  if(name === "stub") document.getElementById("stubTitle").textContent = stubName || "栏目";
+}
+document.querySelectorAll("#navRow a").forEach(a=>{
+  a.onclick = ()=>switchPage(a.dataset.page, a.dataset.stub);
+});
+
+/* ==================== 生成按钮激活逻辑 ==================== */
+function updateGenBtn(){
+  const ok = !!state.selected && document.getElementById("promptInput").value.trim().length > 0;
+  const btn = document.getElementById("genBtn");
+  btn.disabled = !ok;
+  btn.title = ok ? "" : "需先收集 1 条纹样基因，并填写生成提示词";
+}
+document.getElementById("promptInput").addEventListener("input", updateGenBtn);
+
+/* ==================== 生成流程 ==================== */
+function resetResultArea(){
+  document.getElementById("resultPh").hidden = true;
+  document.getElementById("resultFill").hidden = true;
+  document.getElementById("resultLoading").hidden = true;
+  document.getElementById("resultMsg").hidden = true;
+  document.getElementById("resultDownload").hidden = true;
+  const cd = document.getElementById("resultChecklist");
+  if(cd) cd.hidden = true;
+}
+function showResultMessage(text, cls){
+  resetResultArea();
+  const m = document.getElementById("resultMsg");
+  m.className = "result-msg " + (cls || "");
+  m.textContent = text;
+  m.hidden = false;
+}
+function showResultImage(image, timeMs, mode, checklist){
+  resetResultArea();
+  document.getElementById("resultImg").src = image;
+  document.getElementById("resultTime").textContent = new Date(timeMs||Date.now()).toLocaleString("zh-CN");
+  const dl = document.getElementById("resultDownload");
+  dl.href = image; dl.hidden = false;
+  const b = document.getElementById("resultMode");
+  if(b){
+    if(mode === "ai"){ b.textContent = "AI 重新演绎"; b.className = "mode-badge ai"; }
+    else{ b.textContent = "本地合成（AI 通道暂不可用，已自动重试过）"; b.className = "mode-badge demo"; }
+    b.hidden = false;
+  }
+  const cd = document.getElementById("resultChecklist");
+  if(cd){
+    const ul = document.getElementById("checklistItems");
+    if(checklist && checklist.items && checklist.items.length){
+      ul.innerHTML = checklist.items.map(it =>
+        "<li" + (it.ok ? "" : " class='bad'") + ">" +
+        (it.ok ? "✓" : "✗") + " <b>" + escapeHtml(it.item) + "</b>：" + escapeHtml(it.value) + "</li>").join("");
+      cd.querySelector("summary").textContent =
+        checklist.pass ? "生成前核对清单（已全部通过）" : "生成前核对清单（存在未通过项）";
+      cd.hidden = false;
+    }else{ cd.hidden = true; }
+  }
+  document.getElementById("resultFill").hidden = false;
+}
+
+document.getElementById("genBtn").onclick = async function(){
+  const p = state.selected;
+  const kw = document.getElementById("promptInput").value.trim();
+  if(!p){ toast("请先收集 1 条纹样基因"); return; }
+  if(!kw){ toast("请填写生成提示词"); return; }
+
+  const mode = "raw";
+  const styles = ["实物图"];
+  const product = "auto"; // 产品品类由服务端从生成提示词里智能识别
+
+  const btn = document.getElementById("genBtn");
+  btn.disabled = true;
+  resetResultArea();
+  document.getElementById("resultPh").hidden = true;
+  document.getElementById("resultLoading").hidden = false;
+
+  try{
+    const res = await postJSON("/api/generate", {
+      patternNo: p.no, keywords: kw, product, mode, styles
+    });
+    if(res.error){ throw new Error(res.error); }
+    const t = await pollTaskWithTimeout(res.taskId);
+    // 后端返回的图片是相对路径（/outputs/...），部署在主站上时必须拼到后端域名才能加载
+    if(t.image && !/^https?:/i.test(t.image)) t.image = API + t.image;
+
+    document.getElementById("resultLoading").hidden = true;
+
+    if(t.status === "refused"){
+      showResultMessage(t.refusal || "纹样基因本体线条不能改动。", "refusal");
+      state.history.unshift({ time:Date.now(), pattern:p, product, image:null,
+                              note:t.refusal, noteCls:"refusal" });
+      toast("纹样基因本体线条不能改动");
+      return;
+    }
+    if(t.status === "triage"){
+      showResultMessage(t.triage || "", "triage");
+      state.history.unshift({ time:Date.now(), pattern:p, product, image:null,
+                              note:t.triage, noteCls:"triage" });
+      toast("请先确认问题类型，以便定向调整");
+      return;
+    }
+    if(t.status === "done"){
+      const now = Date.now();
+      showResultImage(t.image, now, t.mode, t.checklist);
+      state.history.unshift({ time:now, pattern:p, product, image:t.image });
+      pushExpo({ pattern:p, product, image:t.image, time:now });
+      toast("生成完成");
+      return;
+    }
+    throw new Error(t.error || "生成超时，请重试");
+  }catch(err){
+    document.getElementById("resultLoading").hidden = true;
+    document.getElementById("resultPh").hidden = false;
+    toast("生成失败：" + err.message);
+  }finally{
+    updateGenBtn();
+  }
+};
+
+async function pollTask(tid){
+  for(let i=0;i<240;i++){
+    const t = await getJSON("/api/task/" + tid);
+    if(t.status === "done" || t.status === "refused" || t.status === "triage" || t.status === "error") return t;
+    await sleep(1000);
+  }
+  return {status:"timeout"};
+}
+
+// 超时提示处理：用户感知友好
+async function pollTaskWithTimeout(tid){
+  const MAX_MINUTES = 5;
+  const startTime = Date.now();
+  while(true){
+    const t = await getJSON("/api/task/" + tid);
+    if(t.status === "done" || t.status === "refused" || t.status === "triage" || t.status === "error") return t;
+    if(t.status === "timeout") return t;
+    const elapsed = (Date.now() - startTime) / 1000 / 60;
+    if(elapsed >= MAX_MINUTES){
+      return {status: "timeout", error: `AI生成超过${MAX_MINUTES}分钟未响应，可能是通道繁忙或请求积压。请检查服务器日志或稍后重试。`};
+    }
+    await sleep(1000);
+  }
+}
+
+function productLabel(key){
+  const map = {plate:"瓷盘",bookmark:"书签",mug:"马克杯",tote:"帆布袋",tshirt:"T恤",scarf:"丝巾",
+               phonecase:"手机壳",poster:"装饰画",notebook:"笔记本",auto:"智能识别"};
+  return map[key] || key;
+}
+
+/* ==================== 体验馆 ==================== */
+function pushExpo(item){
+  state.expo.unshift(item);
+  renderExpo();
+}
+function renderExpo(){
+  const grid = document.getElementById("expoGrid");
+  document.getElementById("expoCount").textContent = state.expo.length + " 件成品";
+  document.getElementById("expoEmpty").hidden = state.expo.length > 0;
+  grid.innerHTML = state.expo.map(it=>`
+    <div class="card">
+      <div class="thumb"><img src="${it.image}" alt="${escapeHtml(it.pattern.name)}"></div>
+      <div class="cbody">
+        <div class="ctitle">${escapeHtml(it.pattern.name)}</div>
+        <div class="csub">${escapeHtml(productLabel(it.product))} · ${new Date(it.time).toLocaleString("zh-CN",{hour:"2-digit",minute:"2-digit"})}</div>
+      </div>
+    </div>`).join("");
+}
+
+/* ==================== 侧边栏：历史 / 新建 / 重置 ==================== */
+document.getElementById("btnHistory").onclick = function(){
+  const body = document.getElementById("historyBody");
+  if(!state.history.length){
+    body.innerHTML = `<div style="color:var(--txt-dim);font-size:13px;text-align:center;padding:26px 10px;">暂无历史会话。</div>`;
+  }else{
+    body.innerHTML = state.history.map((h,i)=>`
+      <div class="hist-item" data-idx="${i}">
+        ${h.image ? `<img src="${h.image}" alt="">` : `<div style="width:52px;height:52px;border-radius:7px;background:#2a3a63;"></div>`}
+        <div>
+          <div class="ht">${escapeHtml(h.pattern.name)} · ${escapeHtml(productLabel(h.product))}</div>
+          <div class="hs">${new Date(h.time).toLocaleString("zh-CN")}</div>
+        </div>
+      </div>`).join("");
+    body.querySelectorAll(".hist-item").forEach(el=>{
+      el.onclick = ()=>{
+        const h = state.history[+el.dataset.idx];
+        if(h.image){ showResultImage(h.image, h.time); }
+        else{ showResultMessage(h.note || "", h.noteCls || ""); }
+        document.getElementById("historyModal").hidden = true;
+        toast("已载入该历史记录");
+      };
+    });
+  }
+  document.getElementById("historyModal").hidden = false;
+};
+
+document.getElementById("btnNew").onclick = function(){
+  resetResultArea();
+  document.getElementById("promptInput").value = DEFAULT_PROMPT;
+  updateGenBtn();
+  toast("已新建会话（已保留当前基因参考图）");
+};
+
+document.getElementById("btnReset").onclick = function(){
+  if(!confirm("确定要重置智能体吗？将清空已选基因、提示词、历史记录与生成结果。")) return;
+  state = { selected:null, history:[], expo:[] };
+  renderAllGrids();
+  renderExpo();
+  updateRefArea();
+  resetResultArea();
+  document.getElementById("promptInput").value = DEFAULT_PROMPT;
+  updateGenBtn();
+  toast("智能体已重置");
+};
+
+/* ==================== 启动 ==================== */
+(async function init(){
+  renderDate();
+  try{
+    await loadPatterns();
+  }catch(err){
+    PATTERNS = [];
+    renderGeneGrid(document.getElementById("libGrid"));
+    renderGeneGrid(document.getElementById("modalGrid"));
+    toast("纹样库加载失败：" + err.message + "，请稍后刷新重试");
+  }
+  updateRefArea();
+  renderExpo();
+  updateGenBtn();
+  toast("欢迎使用中和窑古瓷纹样AI文创设计智能体，请先点击「点击收集样本」挑选纹样基因");
+})();
+</script>
+</body>
+</html>
