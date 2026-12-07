@@ -187,6 +187,15 @@ select#productSel{
   min-height:300px;display:flex;flex-direction:column;background:rgba(0,0,0,.12);
 }
 .dbox.result{min-height:560px;}
+/* 基因参考图：器型单选下拉（第一块虚线框） */
+.dbox.refsel{min-height:150px;margin-bottom:14px;}
+.ref-select-wrap{padding:6px 0 2px;}
+.ref-select{
+  width:100%;background:var(--navy-deep);border:1px solid var(--line);color:var(--txt);
+  border-radius:8px;padding:10px 12px;font-size:13px;font-family:inherit;cursor:pointer;
+}
+.ref-select:focus{outline:1px solid var(--gold);}
+.ref-select option{background:var(--navy-deep);color:var(--txt);}
 .mode-badge{font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font-weight:600;}
 .mode-badge.ai{color:#0f7a45;background:#e6f6ed;border-color:#bfe6d2;}
 .mode-badge.demo{color:#8a5a1a;background:#fdf3e3;border-color:#f0dcb4;}
@@ -401,8 +410,20 @@ select#productSel{
 
           <!-- 左列：基因参考图 + 生成提示词 + 开始生成（产品品类由生成提示词智能识别） -->
           <div class="panel-left">
-            <div class="dbox">
+            <div class="dbox refsel">
               <div class="dbox-title">基因参考图（最多可选1张）</div>
+              <div class="ref-select-wrap">
+                <select id="refTypeSel" class="ref-select">
+                  <option value="">请选择器型</option>
+                  <option value="茶盏">茶盏</option>
+                  <option value="茶杯">茶杯</option>
+                  <option value="笠盏">笠盏</option>
+                  <option value="执壶">执壶</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="dbox">
               <div id="refPh" class="dbox-ph" data-act="collect">
                 <div class="ico">🧬</div>
                 <div>暂无基因，点击收集样本</div>
@@ -544,7 +565,7 @@ select#productSel{
 /* ==================== 基础 ==================== */
 const API = "https://zhonghe-agent.app.workbuddy.host";
 let PATTERNS = [];
-let state = { selected:null, history:[], expo:[] };
+let state = { selected:null, refType:"", history:[], expo:[] };
 
 let DEFAULT_PROMPT = "请描述要生成的文创产品：产品品类、形状、颜色，以及纹样如何融入（环绕/局部/边缘/铺底），例如：生成一个正方形的绿色书签，让纹样融入书签。";
 
@@ -766,6 +787,11 @@ function updateRefArea(){
   }
   updateGenBtn();
 }
+
+/* 基因参考图器型单选 */
+document.getElementById("refTypeSel").addEventListener("change", function(){
+  state.refType = this.value;
+});
 
 /* ==================== 弹窗控制 ==================== */
 function openLibModal(){
@@ -1092,7 +1118,8 @@ document.getElementById("btnNew").onclick = function(){
 
 document.getElementById("btnReset").onclick = function(){
   if(!confirm("确定要重置智能体吗？将清空已选基因、提示词、历史记录与生成结果。")) return;
-  state = { selected:null, history:[], expo:[] };
+  state = { selected:null, refType:"", history:[], expo:[] };
+  document.getElementById("refTypeSel").value = "";
   renderAllGrids();
   renderExpo();
   updateRefArea();
