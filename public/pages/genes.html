@@ -66,10 +66,10 @@ button{font-family:inherit;cursor:pointer;}
 .cat-tag.purple{background:var(--purple);}
 .sel-badge{position:absolute;right:8px;top:8px;background:var(--pea);color:#0d1a3c;
   font-size:11px;font-weight:800;padding:3px 9px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.35);}
-.cbody{padding:10px 12px 12px;}
-.ctitle{font-size:20px;font-weight:700;margin-bottom:3px;color:#fff;background:var(--purple,#8a6cd8);padding:3px 8px;border-radius:6px;letter-spacing:.5px;}
+.cbody{padding:10px 12px 12px;background:var(--purple,#8a6cd8);border-radius:0 0 10px 10px;}
+.ctitle{font-size:16px;font-weight:700;margin-bottom:8px;color:#fff;letter-spacing:.5px;}
 .csub{font-size:11px;color:var(--txt-dim);margin-bottom:10px;}
-.cbtns{display:flex;gap:8px;}
+.cbtns{display:flex;gap:8px;} .cbody .btn-view{border-color:rgba(255,255,255,.65);color:#fff;}
 .btn-join{flex:1;background:var(--gold);color:#1c3470;border:0;border-radius:8px;padding:7px 0;font-size:12px;font-weight:700;}
 .btn-join.joined{background:var(--pea);color:#0d1a3c;}
 .btn-view{background:transparent;border:1px solid var(--line);color:var(--txt-dim);border-radius:8px;padding:7px 12px;font-size:12px;}
@@ -263,7 +263,7 @@ function cardHTML(p){
     <div class="cbody">
       <div>
         <div class="ctitle">${String(p.no).padStart(2,'0')} ${escapeHtml(p.name)}</div>
-        <div class="csub">${escapeHtml(p.era||'')}</div>
+        
       </div>
       <div class="cbtns">
         <button class="btn-join${sel?' joined':''}" data-act="join" data-no="${p.no}">${sel?'✓ 已加入':'加入基因'}</button>
