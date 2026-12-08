@@ -411,7 +411,7 @@ select#productSel{
           <!-- 左列：基因参考图 + 生成提示词 + 开始生成（产品品类由生成提示词智能识别） -->
           <div class="panel-left">
             <div class="dbox refsel">
-              <div class="dbox-title">基因参考图（最多可选1张）</div>
+              <div class="dbox-title">器型（最多可选一个）</div>
               <div class="ref-select-wrap">
                 <select id="refTypeSel" class="ref-select">
                   <option value="">请选择器型</option>
@@ -525,9 +525,6 @@ select#productSel{
       <div class="libbar">
         <input type="text" placeholder="搜索纹样名称 / 编号 / 年代" data-role="search">
         <button class="chip active" data-role="cat" data-cat="所有" title="全部纹样基因">所有</button>
-        <button class="chip" data-role="cat" data-cat="标本" title="纹样本体标本图（自《纹样基因》提取的原始纹样图）">标本</button>
-        <button class="chip" data-role="cat" data-cat="效果图" title="可用于生成文创效果图的纹样（效果图在智能体生成）">效果图</button>
-        <button class="chip" data-role="cat" data-cat="全图" title="完整纹样图">全图</button>
         <button class="chip gene" data-role="cat" data-cat="基因库" title="基因库全部条目">基因库</button>
         <span class="selcount">选择基因 <b data-role="selnum">0</b>/1（单选）</span>
         <button class="viewbtn active" data-role="view" data-view="grid">网格</button>
