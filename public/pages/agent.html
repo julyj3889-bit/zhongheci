@@ -560,7 +560,10 @@ select#productSel{
 
 <script>
 /* ==================== 基础 ==================== */
-const API = "https://zhonghe-agent.app.workbuddy.host";
+const API = "https://zhonghe-agent-api.app.workbuddy.host";
+/* 后端为新发布应用，带 sharecode 门禁（__wb_rsc cookie, SameSite=None）：
+   页面加载时用隐藏 iframe 访问一次入口种上 cookie，之后跨站 fetch 带 credentials 即可通过 */
+const API_WARM = API + "/?sharecode=IXEM2Z62DO";
 let PATTERNS = [];
 let state = { selected:null, refType:"", history:[], expo:[] };
 
@@ -596,8 +599,13 @@ function toast(msg){
 }
 async function getJSON(url){
   let r;
-  try{ r = await fetch(API+url); }
+  try{ r = await fetch(API+url, {credentials:"include"}); }
   catch(e){ throw new Error("服务连接中断，请检查服务是否已启动后重试"); }
+  /* 门禁 cookie 可能尚未种好（预热 iframe 异步），403 时小等一次再试 */
+  if(r.status === 403){
+    await new Promise(res=>setTimeout(res, 1200));
+    r = await fetch(API+url, {credentials:"include"});
+  }
   if(!r.ok) throw new Error("服务返回错误状态 " + r.status);
   try{ return await r.json(); }
   catch(e){ throw new Error("服务暂时无响应，请稍后重试"); }
@@ -607,6 +615,7 @@ async function postJSON(url, obj){
   try{
     r = await fetch(API+url, {
       method:"POST", headers:{"Content-Type":"application/json"},
+      credentials:"include",
       body: JSON.stringify(obj)
     });
   }catch(e){ throw new Error("服务连接中断，请检查服务是否已启动后重试"); }
@@ -1003,7 +1012,7 @@ document.getElementById("genBtn").onclick = async function(){
 
   try{
     const res = await postJSON("/api/generate", {
-      patternNo: p.no, keywords: kw, product, mode, styles
+      patternNo: p.no, keywords: kw, product, mode, styles, refType: state.refType || ""
     });
     if(res.error){ throw new Error(res.error); }
     const t = await pollTaskWithTimeout(res.taskId);
@@ -1146,6 +1155,12 @@ document.getElementById("btnReset").onclick = function(){
 
 /* ==================== 启动 ==================== */
 (async function init(){
+  /* 种后端门禁 cookie：隐藏 iframe 访问一次带 sharecode 的后端入口 */
+  try{
+    const w = document.createElement("iframe");
+    w.src = API_WARM; w.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+    document.body.appendChild(w);
+  }catch(e){}
   renderDate();
   try{
     await loadPatterns();
