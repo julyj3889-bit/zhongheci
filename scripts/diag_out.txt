@@ -1,0 +1,31 @@
+copied 16 old specimen images
+spec1-a.jpg exists=True size=85979
+spec4-d.jpg exists=True size=105305
+hero-bg.jpg exists=True size=205762
+qrcode-zhongheci.png exists=True size=25276
+status counts: {' M': 17, 'D ': 8}
+ M public/assets/images/spec1-a.jpg
+ M public/assets/images/spec1-b.jpg
+ M public/assets/images/spec1-c.jpg
+ M public/assets/images/spec1-d.jpg
+ M public/assets/images/spec2-a.jpg
+ M public/assets/images/spec2-b.jpg
+ M public/assets/images/spec2-c.jpg
+ M public/assets/images/spec2-d.jpg
+ M public/assets/images/spec3-a.jpg
+ M public/assets/images/spec3-b.jpg
+ M public/assets/images/spec3-c.jpg
+ M public/assets/images/spec3-d.jpg
+ M public/assets/images/spec4-a.jpg
+ M public/assets/images/spec4-b.jpg
+ M public/assets/images/spec4-c.jpg
+ M public/assets/images/spec4-d.jpg
+D  public/assets/images/spec5-a.jpg
+D  public/assets/images/spec5-b.jpg
+D  public/assets/images/spec5-c.jpg
+D  public/assets/images/spec5-d.jpg
+D  public/assets/images/spec6-a.jpg
+D  public/assets/images/spec6-b.jpg
+D  public/assets/images/spec6-c.jpg
+D  public/assets/images/spec6-d.jpg
+ M public/pages/specimen.html

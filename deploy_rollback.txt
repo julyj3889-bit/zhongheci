@@ -1,0 +1,16 @@
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+ ⛅️ wrangler 4.171.0
+────────────────────
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mWarning: Your working directory is a git repo and has uncommitted changes[0m
+
+  To silence this warning, pass in --commit-dirty=true
+
+
+Uploading... (196/196)
+✨ Success! Uploaded 0 files (196 already uploaded) (0.56 sec)
+
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://5dffb1e5.zhongheci.pages.dev
