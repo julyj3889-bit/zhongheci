@@ -128,7 +128,10 @@ button{font-family:inherit;cursor:pointer;}
   <div class="libshell" id="libShell">
     <div class="libbar">
       <input type="text" placeholder="搜索纹样名称 / 编号 / 年代" data-role="search">
-      <span class="chip gene" title="中和窑纹样基因库">基因库</span>
+      <button class="chip active" data-role="cat" data-cat="全部" title="展示全部纹样">全部</button>
+      <button class="chip" data-role="cat" data-cat="缠枝纹" title="纹样名称包含「缠枝」">缠枝纹</button>
+      <button class="chip" data-role="cat" data-cat="摩羯纹" title="纹样名称包含「摩羯纹」">摩羯纹</button>
+      <button class="chip" data-role="cat" data-cat="海水纹" title="纹样名称包含「海水纹」">海水纹</button>
     </div>
     <div class="grid" id="libGrid"></div>
   </div>
@@ -147,7 +150,7 @@ button{font-family:inherit;cursor:pointer;}
 <script>
 let PATTERNS = [];
 let selected = null;
-const st = { query:"", cat:"所有", view:"grid" };
+const st = { query:"", cat:"全部", view:"grid" };
 
 function escapeHtml(s){
   return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -160,10 +163,16 @@ function toast(msg){
   document.body.appendChild(d); setTimeout(()=>d.remove(),2200);
 }
 function matchCat(p, cat){
-  if(cat==="所有" || cat==="基因库") return true;
-  if(cat==="标本")   return (p._imgSource||"") === "real";
-  if(cat==="效果图") return !!p.image;
-  if(cat==="全图")   return !!p.image;
+  /* 纹样基因库筛选助手规则：
+     全部   → 展示全部纹样
+     缠枝纹 → 纹样名称包含「缠枝」（如缠枝玫瑰纹、缠枝花卉纹）
+     摩羯纹 → 纹样名称包含「摩羯纹」
+     海水纹 → 纹样名称包含「海水纹」
+     与搜索（名称/编号/年代）叠加生效 */
+  if(cat==="全部") return true;
+  if(cat==="缠枝纹") return (p.name||"").indexOf("缠枝") >= 0;
+  if(cat==="摩羯纹") return (p.name||"").indexOf("摩羯纹") >= 0;
+  if(cat==="海水纹") return (p.name||"").indexOf("海水纹") >= 0;
   return (p.category||"") === cat;
 }
 
@@ -289,6 +298,15 @@ function openDetail(p){
 
 document.addEventListener("click", function(e){
   const t = e.target;
+  /* 分类标签：全部 / 缠枝纹 / 摩羯纹 / 海水纹 */
+  const chip = t.closest('.libbar [data-role="cat"]');
+  if(chip){
+    st.cat = chip.dataset.cat;
+    document.querySelectorAll('.libbar [data-role="cat"]').forEach(c=>c.classList.remove("active"));
+    chip.classList.add("active");
+    render();
+    return;
+  }
   const actBtn = t.closest("[data-act]");
   if(actBtn){
     const p = PATTERNS.find(x=>String(x.no)===String(actBtn.dataset.no));

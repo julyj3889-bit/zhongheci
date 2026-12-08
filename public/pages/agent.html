@@ -789,8 +789,25 @@ function updateRefArea(){
 }
 
 /* 基因参考图器型单选 */
+/* 纹样生成助手规则：
+   1. 读取下拉选择框选中的器物名称作为【品类】；
+   2. 未选择任何器物时，【品类】默认值为：茶壶茶杯瓷器套装；
+   3. 按固定模板生成提示词并填入提示词输入框（可再手动修改）：
+      生成一件青白色的东南亚风格的{品类}，雅致的文创产品，让纹样自然融入产品 */
+const PROMPT_TEMPLATE = "生成一件青白色的东南亚风格的{品类}，雅致的文创产品，让纹样自然融入产品";
+const DEFAULT_PRODUCT = "茶壶茶杯瓷器套装";
+function buildPrompt(category){
+  return PROMPT_TEMPLATE.replace("{品类}", category || DEFAULT_PRODUCT);
+}
+function applyPromptTemplate(){
+  const ta = document.getElementById("promptInput");
+  if(!ta) return;
+  ta.value = buildPrompt(state.refType);
+  updateGenBtn();
+}
 document.getElementById("refTypeSel").addEventListener("change", function(){
   state.refType = this.value;
+  applyPromptTemplate();   /* 选中器物即按模板生成提示词；未选时用默认品类 */
 });
 
 /* ==================== 弹窗控制 ==================== */
@@ -1111,7 +1128,7 @@ document.getElementById("btnHistory").onclick = function(){
 
 document.getElementById("btnNew").onclick = function(){
   resetResultArea();
-  document.getElementById("promptInput").value = DEFAULT_PROMPT;
+  applyPromptTemplate();
   updateGenBtn();
   toast("已新建会话（已保留当前基因参考图）");
 };
@@ -1120,11 +1137,12 @@ document.getElementById("btnReset").onclick = function(){
   if(!confirm("确定要重置智能体吗？将清空已选基因、提示词、历史记录与生成结果。")) return;
   state = { selected:null, refType:"", history:[], expo:[] };
   document.getElementById("refTypeSel").value = "";
+  state.refType = "";
   renderAllGrids();
   renderExpo();
   updateRefArea();
   resetResultArea();
-  document.getElementById("promptInput").value = DEFAULT_PROMPT;
+  applyPromptTemplate();
   updateGenBtn();
   toast("智能体已重置");
 };
@@ -1142,6 +1160,7 @@ document.getElementById("btnReset").onclick = function(){
   }
   updateRefArea();
   renderExpo();
+  applyPromptTemplate();   /* 默认品类（茶壶茶杯瓷器套装）模板提示词 */
   updateGenBtn();
   toast("欢迎使用中和窑古瓷纹样AI文创设计智能体，请先点击「点击收集样本」挑选纹样基因");
 })();
