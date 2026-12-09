@@ -157,6 +157,24 @@ function escapeHtml(s){
   return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function imgUrl(p){ const u = p.image || p.thumb || ""; return u ? u + (u.indexOf("?")<0 ? "?v=20261209g" : "") : ""; }
+/* 多源回退：本站(pages.dev)加载失败时自动切换 jsDelivr 镜像（GitHub 仓库同步） */
+var MIRROR_BASES = [
+  "https://cdn.jsdelivr.net/gh/julyj3889-bit/zhongheci@main/public/pages/data/",
+  "https://fastly.jsdelivr.net/gh/julyj3889-bit/zhongheci@main/public/pages/data/"
+];
+function mirrorAttrs(p){
+  const u = p.image || p.thumb || "";
+  if(!u) return "";
+  const clean = u.split("?")[0];
+  return ' data-fb="' + escapeHtml(MIRROR_BASES.map(b=>b+clean).join("|")) + '"';
+}
+function imgFallback(img){
+  const list = (img.dataset.fb||"").split("|").filter(Boolean);
+  if(list.length){
+    img.dataset.fb = list.slice(1).join("|");
+    img.src = list[0];
+  }
+}
 function catClass(c){ return (c==="标本"||c==="效果图") ? "" : "purple"; }
 function toast(msg){
   const old=document.querySelector(".toast"); if(old) old.remove();
@@ -246,7 +264,14 @@ function renderDate(){
 /* ==================== 基因库 ==================== */
 async function load(){
   renderDate();
-  const db = await fetch("data/patterns.json?v=20261209g",{cache:"no-store"}).then(r=>r.json());
+  const urls = ["data/patterns.json?v=20261209g"]
+    .concat(MIRROR_BASES.map(b=>b+"patterns.json?v=20261209g"));
+  let db = null;
+  for(const u of urls){
+    try{ db = await fetch(u,{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }); break; }
+    catch(e){ console.warn("patterns.json 加载失败，切换镜像：", u); }
+  }
+  if(!db){ document.getElementById("libGrid").innerHTML = '<div class="grid-empty">数据加载失败，请检查网络后刷新重试。</div>'; return; }
   PATTERNS = db.patterns || [];
   render();
 }
@@ -267,7 +292,7 @@ function cardHTML(p){
   const sel = selected && selected.no === p.no;
   return `<div class="card${sel?' sel':''}" data-no="${p.no}">
     <div class="thumb">
-      <img src="${imgUrl(p)}" alt="${escapeHtml(p.name)}">
+      <img src="${imgUrl(p)}" alt="${escapeHtml(p.name)}"${mirrorAttrs(p)} onerror="imgFallback(this)">
       <div class="cat-tag ${catClass(p.category)}">${escapeHtml(p.category||'纹样')}</div>
       ${sel?'<div class="sel-badge">已选</div>':''}
     </div>
@@ -286,7 +311,7 @@ function cardHTML(p){
 
 function openDetail(p){
   document.getElementById("detailBody").innerHTML = `
-    <img class="m-thumb" src="${imgUrl(p)}" alt="${escapeHtml(p.name)}">
+    <img class="m-thumb" src="${imgUrl(p)}" alt="${escapeHtml(p.name)}"${mirrorAttrs(p)} onerror="imgFallback(this)">
     <div class="meta-row">
       <div class="k">编号</div><div>${String(p.no).padStart(2,'0')}</div>
       <div class="k">名称</div><div>${escapeHtml(p.name)}</div>
