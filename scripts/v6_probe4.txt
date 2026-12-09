@@ -1,0 +1,16 @@
+spec4-a 2800x1692
+c-100 mean=73 frac>150=0.00
+c-106 mean=75 frac>150=0.01
+c-112 mean=146 frac>150=0.39
+c-118 mean=229 frac>150=1.00
+c-124 mean=224 frac>150=1.00
+c-130 mean=224 frac>150=1.00
+c-136 mean=223 frac>150=1.00
+c-142 mean=222 frac>150=1.00
+c-148 mean=222 frac>150=1.00
+c-154 mean=219 frac>150=1.00
+c-160 mean=221 frac>150=1.00
+c-166 mean=222 frac>150=1.00
+c-172 mean=224 frac>150=1.00
+c-178 mean=206 frac>150=0.98
+c-184 mean=114 frac>150=0.14

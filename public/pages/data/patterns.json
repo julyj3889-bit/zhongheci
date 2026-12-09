@@ -13,9 +13,9 @@
       "era": "北宋晚期 — 南宋",
       "feature": "圆形构图，中心饰团花，摩羯展翼卷尾盘绕其间，外围编织纹边框，线条粗细变化丰富。",
       "meaning": "祥瑞、护佑、生生不息，也有水运顺遂的含义；在宋代佛教背景下，也带有佛教吉祥寓意。",
-      "image": "patterns/pat_001_thumb.jpg",
-      "thumb": "patterns/pat_001_thumb.jpg",
-      "ref": "patterns/pat_001_ref.jpg"
+      "image": "patterns/pat_001_d2_thumb.jpg",
+      "thumb": "patterns/pat_001_d2_thumb.jpg",
+      "ref": "patterns/pat_001_d2_ref.jpg"
     },
     {
       "no": 16,
@@ -24,9 +24,9 @@
       "era": "北宋晚期 — 南宋",
       "feature": "圆形构图，摩羯偃卧环抱莲叶团花，周饰水波纹地纹，双点鱼眼点睛，线条流畅。",
       "meaning": "祥瑞、护佑、生生不息，也有水运顺遂的含义；在宋代佛教背景下，也带有佛教吉祥寓意。",
-      "image": "patterns/pat_030_v2_thumb.jpg",
-      "thumb": "patterns/pat_030_v2_thumb.jpg",
-      "ref": "patterns/pat_030_v2_ref.jpg"
+      "image": "patterns/pat_030_v2_d2_thumb.jpg",
+      "thumb": "patterns/pat_030_v2_d2_thumb.jpg",
+      "ref": "patterns/pat_030_v2_d2_ref.jpg"
     },
     {
       "no": 17,
@@ -35,9 +35,9 @@
       "era": "北宋晚期 — 南宋",
       "feature": "满密构图，摩羯环抱八瓣团花居中，外围两层水波纹边框，排线细密均匀。",
       "meaning": "祥瑞、护佑、生生不息，也有水运顺遂的含义；在宋代佛教背景下，也带有佛教吉祥寓意。",
-      "image": "patterns/pat_031_v2_thumb.jpg",
-      "thumb": "patterns/pat_031_v2_thumb.jpg",
-      "ref": "patterns/pat_031_v2_ref.jpg"
+      "image": "patterns/pat_031_v2_d2_thumb.jpg",
+      "thumb": "patterns/pat_031_v2_d2_thumb.jpg",
+      "ref": "patterns/pat_031_v2_d2_ref.jpg"
     },
     {
       "no": 18,
@@ -46,9 +46,9 @@
       "era": "北宋晚期 — 南宋",
       "feature": "满铺同心圆弧形海浪纹，浪头卷曲成旋涡状，层层叠压排布，装饰性极强。",
       "meaning": "财源如海、生生不息。",
-      "image": "patterns/pat_032_v2_thumb.jpg",
-      "thumb": "patterns/pat_032_v2_thumb.jpg",
-      "ref": "patterns/pat_032_v2_ref.jpg"
+      "image": "patterns/pat_032_v2_d2_thumb.jpg",
+      "thumb": "patterns/pat_032_v2_d2_thumb.jpg",
+      "ref": "patterns/pat_032_v2_d2_ref.jpg"
     },
     {
       "no": 4,
@@ -67,9 +67,9 @@
       "era": "北宋后期",
       "feature": "圆形构图，团花与卷草分层环绕，童子形象点缀其间，线条细密流畅。",
       "meaning": "童子形象寓多子多孙、子孙昌盛、生活安乐。",
-      "image": "patterns/pat_033_v2_thumb.jpg",
-      "thumb": "patterns/pat_033_v2_thumb.jpg",
-      "ref": "patterns/pat_033_v2_ref.jpg",
+      "image": "patterns/pat_033_v2_d2_thumb.jpg",
+      "thumb": "patterns/pat_033_v2_d2_thumb.jpg",
+      "ref": "patterns/pat_033_v2_d2_ref.jpg",
       "no": 19
     },
     {
@@ -214,6 +214,116 @@
       "image": "patterns/pat_029_thumb.jpg",
       "thumb": "patterns/pat_029_thumb.jpg",
       "ref": "patterns/pat_029_ref.jpg"
+    },
+    {
+      "no": 20,
+      "name": "婴戏海水纹",
+      "category": "婴戏纹",
+      "era": "北宋后期",
+      "feature": "以中轴放射线为骨，卷草花卉环绕四周，其间填细密平行水波线，画面繁密。",
+      "meaning": "婴孩嬉于波涛，寓多子多福、子孙繁盛、家业兴旺。",
+      "image": "patterns/pat_034_thumb.jpg",
+      "thumb": "patterns/pat_034_thumb.jpg",
+      "ref": "patterns/pat_034_ref.jpg"
+    },
+    {
+      "no": 21,
+      "name": "摩羯水波纹",
+      "category": "摩羯纹",
+      "era": "北宋后期 — 南宋晚期",
+      "feature": "兽形主体处水波之中、鳍尾张开，水波以密集排线层叠，背景辅以网格地纹。",
+      "meaning": "摩羯为水中灵兽，寓镇水辟邪、护佑平安、风调雨顺。",
+      "image": "patterns/pat_035_thumb.jpg",
+      "thumb": "patterns/pat_035_thumb.jpg",
+      "ref": "patterns/pat_035_ref.jpg"
+    },
+    {
+      "no": 22,
+      "name": "缠枝牡丹纹",
+      "category": "花卉纹",
+      "era": "北宋后期",
+      "feature": "团花居中、花叶环绕成圈，花与叶均以双线勾边，构图对称均衡。",
+      "meaning": "牡丹与缠枝相合，寓富贵绵长、家业兴旺、荣华相继。",
+      "image": "patterns/pat_036_thumb.jpg",
+      "thumb": "patterns/pat_036_thumb.jpg",
+      "ref": "patterns/pat_036_ref.jpg"
+    },
+    {
+      "no": 23,
+      "name": "缠枝菊花纹",
+      "category": "花卉纹",
+      "era": "南宋后期",
+      "feature": "残器内壁为底，以单线为主的粗放笔调，枝叶简率，口沿作带状边缘装饰。",
+      "meaning": "缠枝菊寓长寿安康、福泽延续、岁月长久。",
+      "image": "patterns/pat_037_thumb.jpg",
+      "thumb": "patterns/pat_037_thumb.jpg",
+      "ref": "patterns/pat_037_ref.jpg"
+    },
+    {
+      "no": 24,
+      "name": "菊纹",
+      "category": "花卉纹",
+      "era": "北宋后期",
+      "feature": "单朵菊花居中，花叶四向展开呈开光式，叶内填平行短线表示叶脉。",
+      "meaning": "菊象征高洁坚贞，亦寓健康长寿、清雅不俗。",
+      "image": "patterns/pat_038_thumb.jpg",
+      "thumb": "patterns/pat_038_thumb.jpg",
+      "ref": "patterns/pat_038_ref.jpg"
+    },
+    {
+      "no": 25,
+      "name": "牡丹纹",
+      "category": "花卉纹",
+      "era": "北宋后期 — 南宋晚期",
+      "feature": "三朵花作三角散点分布，空间疏朗、大量留白，不施地纹填充。",
+      "meaning": "牡丹雍容盛放，寓富贵荣华、吉祥昌盛。",
+      "image": "patterns/pat_039_thumb.jpg",
+      "thumb": "patterns/pat_039_thumb.jpg",
+      "ref": "patterns/pat_039_ref.jpg"
+    },
+    {
+      "no": 26,
+      "name": "莲池鹭鸶纹",
+      "category": "花卉纹",
+      "era": "北宋后期 — 南宋晚期",
+      "feature": "开光内置莲池禽鸟，外绕宽带边饰分隔内外，勾线细腻，水波花叶层叠。",
+      "meaning": "莲池禽鸟相戏，寓清雅高洁、家庭和美、一路顺遂。",
+      "image": "patterns/pat_040_thumb.jpg",
+      "thumb": "patterns/pat_040_thumb.jpg",
+      "ref": "patterns/pat_040_ref.jpg"
+    },
+    {
+      "no": 27,
+      "name": "游鱼纹",
+      "category": "花卉纹",
+      "era": "北宋后期",
+      "feature": "一鱼居中，游于水波莲花之间，主体突出，线条简练，背景处理简洁。",
+      "meaning": "鱼游于水，寓自在顺遂、年年有余、丰足安泰。",
+      "image": "patterns/pat_041_thumb.jpg",
+      "thumb": "patterns/pat_041_thumb.jpg",
+      "ref": "patterns/pat_041_ref.jpg"
+    },
+    {
+      "no": 28,
+      "name": "折线纹",
+      "category": "几何纹",
+      "era": "北宋后期 — 南宋晚期",
+      "feature": "连续折线横向排布、波状起伏，线条流畅均匀，重复性强，多作边饰。",
+      "meaning": "折线回环如水波连绵，寓绵延不绝、平顺安康。",
+      "image": "patterns/pat_042_thumb.jpg",
+      "thumb": "patterns/pat_042_thumb.jpg",
+      "ref": "patterns/pat_042_ref.jpg"
+    },
+    {
+      "no": 29,
+      "name": "鱼纹",
+      "category": "花卉纹",
+      "era": "北宋后期",
+      "feature": "主体绕内底环形布列、首尾相顾，线条清晰，鱼体与鳍尾以短线交代。",
+      "meaning": "鱼寓富足有余、生活丰盈、吉庆不断。",
+      "image": "patterns/pat_043_thumb.jpg",
+      "thumb": "patterns/pat_043_thumb.jpg",
+      "ref": "patterns/pat_043_ref.jpg"
     }
   ]
 }

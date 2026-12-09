@@ -1,0 +1,4 @@
+spec4-a: crop t0 b0 l0 r0  1400x849 -> 2800x1698
+spec4-b: crop t0 b0 l0 r0  1400x974 -> 2800x1948
+spec4-c: crop t0 b1 l0 r0  1400x1105 -> 2800x2208
+spec4-d: crop t10 b10 l10 r10  845x664 -> 1650x1288

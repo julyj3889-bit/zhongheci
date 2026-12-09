@@ -1,0 +1,4 @@
+OK  200     9997  https://zhongheci.pages.dev/pages/data/patterns.json
+     v2 refs: 21
+     has 20261209g marker: False
+OK  200    89470  https://zhongheci.pages.dev/pages/data/patterns/pat_033_v2_thumb.jpg

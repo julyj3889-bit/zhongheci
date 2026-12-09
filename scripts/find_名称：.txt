@@ -1,0 +1,4 @@
+error: JSON-RPC 错误 -32603: Invalid params: [json.exception.out_of_range.403] key 'text' not found
+{"ok": false, "exit_code": 1, "error": "JSON-RPC 错误 -32603: Invalid params: [json.exception.out_of_range.403] key 'text' not found", "rpc_code": -32603}
+error: JSON-RPC 错误 -32603: Invalid params: [json.exception.out_of_range.403] key 'text' not found
+{"ok": false, "exit_code": 1, "error": "JSON-RPC 错误 -32603: Invalid params: [json.exception.out_of_range.403] key 'text' not found", "rpc_code": -32603}

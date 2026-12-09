@@ -1,0 +1,148 @@
+ENC OK   C:\Users\Administrator\WorkBuddy\陶艺\public\pages\data\patterns.json
+ENC OK   C:\Users\Administrator\WorkBuddy\2026-10-07-15-46-46\agent-deploy-gene\data\patterns.json
+ENC OK   C:\Users\Administrator\WorkBuddy\陶艺\public\pages\genes.html
+
+=== FE patterns (base=data/) ===
+count=19
+  FE OK   no=1 image=patterns/pat_001_thumb.jpg
+  FE OK   no=1 thumb=patterns/pat_001_thumb.jpg
+  FE OK   no=1 ref=patterns/pat_001_ref.jpg
+  FE OK   no=2 image=patterns/pat_002_thumb.jpg
+  FE OK   no=2 thumb=patterns/pat_002_thumb.jpg
+  FE OK   no=2 ref=patterns/pat_002_ref.jpg
+  FE OK   no=3 image=patterns/pat_003_thumb.jpg
+  FE OK   no=3 thumb=patterns/pat_003_thumb.jpg
+  FE OK   no=3 ref=patterns/pat_003_ref.jpg
+  FE OK   no=4 image=patterns/pat_005_thumb.jpg
+  FE OK   no=4 thumb=patterns/pat_005_thumb.jpg
+  FE OK   no=4 ref=patterns/pat_005_ref.jpg
+  FE OK   no=5 image=patterns/pat_007_thumb.jpg
+  FE OK   no=5 thumb=patterns/pat_007_thumb.jpg
+  FE OK   no=5 ref=patterns/pat_007_ref.jpg
+  FE OK   no=6 image=patterns/pat_010_v2_thumb.jpg
+  FE OK   no=6 thumb=patterns/pat_010_v2_thumb.jpg
+  FE OK   no=6 ref=patterns/pat_010_v2_ref.jpg
+  FE OK   no=7 image=patterns/pat_015_v2_thumb.jpg
+  FE OK   no=7 thumb=patterns/pat_015_v2_thumb.jpg
+  FE OK   no=7 ref=patterns/pat_015_v2_ref.jpg
+  FE OK   no=8 image=patterns/pat_017_thumb.jpg
+  FE OK   no=8 thumb=patterns/pat_017_thumb.jpg
+  FE OK   no=8 ref=patterns/pat_017_ref.jpg
+  FE OK   no=9 image=patterns/pat_018_thumb.jpg
+  FE OK   no=9 thumb=patterns/pat_018_thumb.jpg
+  FE OK   no=9 ref=patterns/pat_018_ref.jpg
+  FE OK   no=10 image=patterns/pat_019_thumb.jpg
+  FE OK   no=10 thumb=patterns/pat_019_thumb.jpg
+  FE OK   no=10 ref=patterns/pat_019_ref.jpg
+  FE OK   no=11 image=patterns/pat_020_thumb.jpg
+  FE OK   no=11 thumb=patterns/pat_020_thumb.jpg
+  FE OK   no=11 ref=patterns/pat_020_ref.jpg
+  FE OK   no=12 image=patterns/pat_021_thumb.jpg
+  FE OK   no=12 thumb=patterns/pat_021_thumb.jpg
+  FE OK   no=12 ref=patterns/pat_021_ref.jpg
+  FE OK   no=13 image=patterns/pat_025_thumb.jpg
+  FE OK   no=13 thumb=patterns/pat_025_thumb.jpg
+  FE OK   no=13 ref=patterns/pat_025_ref.jpg
+  FE OK   no=14 image=patterns/pat_027_v2_thumb.jpg
+  FE OK   no=14 thumb=patterns/pat_027_v2_thumb.jpg
+  FE OK   no=14 ref=patterns/pat_027_v2_ref.jpg
+  FE OK   no=15 image=patterns/pat_029_thumb.jpg
+  FE OK   no=15 thumb=patterns/pat_029_thumb.jpg
+  FE OK   no=15 ref=patterns/pat_029_ref.jpg
+  FE OK   no=16 image=patterns/pat_030_v2_thumb.jpg
+  FE OK   no=16 thumb=patterns/pat_030_v2_thumb.jpg
+  FE OK   no=16 ref=patterns/pat_030_v2_ref.jpg
+  FE OK   no=17 image=patterns/pat_031_v2_thumb.jpg
+  FE OK   no=17 thumb=patterns/pat_031_v2_thumb.jpg
+  FE OK   no=17 ref=patterns/pat_031_v2_ref.jpg
+  FE OK   no=18 image=patterns/pat_032_v2_thumb.jpg
+  FE OK   no=18 thumb=patterns/pat_032_v2_thumb.jpg
+  FE OK   no=18 ref=patterns/pat_032_v2_ref.jpg
+  FE OK   no=19 image=patterns/pat_033_v2_thumb.jpg
+  FE OK   no=19 thumb=patterns/pat_033_v2_thumb.jpg
+  FE OK   no=19 ref=patterns/pat_033_v2_ref.jpg
+
+=== BE patterns (base=agent-deploy-gene/) ===
+count=24
+  BE OK   no=1 image=patterns/pat_001_thumb.jpg
+  BE OK   no=1 thumb=patterns/pat_001_thumb.jpg
+  BE OK   no=1 ref=patterns/pat_001_ref.jpg
+  BE OK   no=2 image=patterns/pat_002_thumb.jpg
+  BE OK   no=2 thumb=patterns/pat_002_thumb.jpg
+  BE OK   no=2 ref=patterns/pat_002_ref.jpg
+  BE OK   no=3 image=patterns/pat_003_thumb.jpg
+  BE OK   no=3 thumb=patterns/pat_003_thumb.jpg
+  BE OK   no=3 ref=patterns/pat_003_ref.jpg
+  BE OK   no=4 image=patterns/pat_004_thumb.jpg
+  BE OK   no=4 thumb=patterns/pat_004_thumb.jpg
+  BE OK   no=4 ref=patterns/pat_004_ref.jpg
+  BE OK   no=5 image=patterns/pat_005_thumb.jpg
+  BE OK   no=5 thumb=patterns/pat_005_thumb.jpg
+  BE OK   no=5 ref=patterns/pat_005_ref.jpg
+  BE MISS no=6 image=patterns/pat_008_thumb.jpg
+  BE MISS no=6 thumb=patterns/pat_008_thumb.jpg
+  BE MISS no=6 ref=patterns/pat_008_ref.jpg
+  BE OK   no=7 image=patterns/pat_010_v2_thumb.jpg
+  BE OK   no=7 thumb=patterns/pat_010_v2_thumb.jpg
+  BE OK   no=7 ref=patterns/pat_010_v2_ref.jpg
+  BE MISS no=8 image=patterns/pat_012_thumb.jpg
+  BE MISS no=8 thumb=patterns/pat_012_thumb.jpg
+  BE MISS no=8 ref=patterns/pat_012_ref.jpg
+  BE OK   no=9 image=patterns/pat_013_thumb.jpg
+  BE OK   no=9 thumb=patterns/pat_013_thumb.jpg
+  BE OK   no=9 ref=patterns/pat_013_ref.jpg
+  BE OK   no=10 image=patterns/pat_014_thumb.jpg
+  BE OK   no=10 thumb=patterns/pat_014_thumb.jpg
+  BE OK   no=10 ref=patterns/pat_014_ref.jpg
+  BE OK   no=11 image=patterns/pat_015_v2_thumb.jpg
+  BE OK   no=11 thumb=patterns/pat_015_v2_thumb.jpg
+  BE OK   no=11 ref=patterns/pat_015_v2_ref.jpg
+  BE MISS no=12 image=patterns/pat_016_thumb.jpg
+  BE MISS no=12 thumb=patterns/pat_016_thumb.jpg
+  BE MISS no=12 ref=patterns/pat_016_ref.jpg
+  BE OK   no=13 image=patterns/pat_020_thumb.jpg
+  BE OK   no=13 thumb=patterns/pat_020_thumb.jpg
+  BE OK   no=13 ref=patterns/pat_020_ref.jpg
+  BE MISS no=14 image=patterns/pat_022_thumb.jpg
+  BE MISS no=14 thumb=patterns/pat_022_thumb.jpg
+  BE MISS no=14 ref=patterns/pat_022_ref.jpg
+  BE MISS no=15 image=patterns/pat_024_thumb.jpg
+  BE MISS no=15 thumb=patterns/pat_024_thumb.jpg
+  BE MISS no=15 ref=patterns/pat_024_ref.jpg
+  BE OK   no=16 image=patterns/pat_025_thumb.jpg
+  BE OK   no=16 thumb=patterns/pat_025_thumb.jpg
+  BE OK   no=16 ref=patterns/pat_025_ref.jpg
+  BE MISS no=17 image=patterns/pat_026_thumb.jpg
+  BE MISS no=17 thumb=patterns/pat_026_thumb.jpg
+  BE MISS no=17 ref=patterns/pat_026_ref.jpg
+  BE OK   no=18 image=patterns/pat_027_v2_thumb.jpg
+  BE OK   no=18 thumb=patterns/pat_027_v2_thumb.jpg
+  BE OK   no=18 ref=patterns/pat_027_v2_ref.jpg
+  BE MISS no=19 image=patterns/pat_028_thumb.jpg
+  BE MISS no=19 thumb=patterns/pat_028_thumb.jpg
+  BE MISS no=19 ref=patterns/pat_028_ref.jpg
+  BE OK   no=20 image=patterns/pat_029_thumb.jpg
+  BE OK   no=20 thumb=patterns/pat_029_thumb.jpg
+  BE OK   no=20 ref=patterns/pat_029_ref.jpg
+  BE OK   no=21 image=patterns/pat_030_v2_thumb.jpg
+  BE OK   no=21 thumb=patterns/pat_030_v2_thumb.jpg
+  BE OK   no=21 ref=patterns/pat_030_v2_ref.jpg
+  BE OK   no=22 image=patterns/pat_031_v2_thumb.jpg
+  BE OK   no=22 thumb=patterns/pat_031_v2_thumb.jpg
+  BE OK   no=22 ref=patterns/pat_031_v2_ref.jpg
+  BE OK   no=23 image=patterns/pat_032_v2_thumb.jpg
+  BE OK   no=23 thumb=patterns/pat_032_v2_thumb.jpg
+  BE OK   no=23 ref=patterns/pat_032_v2_ref.jpg
+  BE OK   no=24 image=patterns/pat_033_v2_thumb.jpg
+  BE OK   no=24 thumb=patterns/pat_033_v2_thumb.jpg
+  BE OK   no=24 ref=patterns/pat_033_v2_ref.jpg
+
+=== genes.html ===
+  jsonref: patterns.json?v=20261209g
+  lazy count: 0
+  versions: ?v=20261209g
+  imgUrl: function imgUrl(p){ const u = p.image || p.thumb || ""; return u ? u + (u.indexOf("?")<0 ? "?v=20261209g" : "") : ""; }
+
+=== v2 images ===
+  FE v2 files (14): pat_010_v2_ref.jpg, pat_010_v2_thumb.jpg, pat_015_v2_ref.jpg, pat_015_v2_thumb.jpg, pat_027_v2_ref.jpg, pat_027_v2_thumb.jpg, pat_030_v2_ref.jpg, pat_030_v2_thumb.jpg, pat_031_v2_ref.jpg, pat_031_v2_thumb.jpg, pat_032_v2_ref.jpg, pat_032_v2_thumb.jpg, pat_033_v2_ref.jpg, pat_033_v2_thumb.jpg
+  BE v2 files (14): pat_010_v2_ref.jpg, pat_010_v2_thumb.jpg, pat_015_v2_ref.jpg, pat_015_v2_thumb.jpg, pat_027_v2_ref.jpg, pat_027_v2_thumb.jpg, pat_030_v2_ref.jpg, pat_030_v2_thumb.jpg, pat_031_v2_ref.jpg, pat_031_v2_thumb.jpg, pat_032_v2_ref.jpg, pat_032_v2_thumb.jpg, pat_033_v2_ref.jpg, pat_033_v2_thumb.jpg

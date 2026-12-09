@@ -1,0 +1,7 @@
+ERR  https://zhongheci.pages.dev/pages/data/patterns.json
+OK  200    62408  https://zhongheci.pages.dev/pages/data/patterns/pat_030_v2_thumb.jpg
+OK  200   104878  https://zhongheci.pages.dev/pages/data/patterns/pat_032_v2_thumb.jpg
+ERR  https://zhongheci.pages.dev/pages/data/patterns/pat_033_v2_thumb.jpg
+OK  200    70485  https://zhongheci.pages.dev/pages/data/patterns/pat_010_v2_thumb.jpg
+OK  200    17379  https://zhongheci.pages.dev/pages/genes.html
+     ver 20261209g: True  lazy: 0

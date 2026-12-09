@@ -1,0 +1,6 @@
+ERR URLError https://zhongheci.pages.dev/pages/genes.html?v=20261209h (plain html url)
+OK 200    17379 cc=public, max-age=0, must-revalidate https://zhongheci.pages.dev/pages/genes.html (no param)
+  html ver 20261209g: True   lazy: 0
+OK 200    62408 cc=public, max-age=0, must-revalidate https://zhongheci.pages.dev/pages/data/patterns/pat_030_v2_thumb.jpg 
+OK 200    90303 cc=public, max-age=0, must-revalidate https://zhongheci.pages.dev/pages/data/patterns/pat_031_v2_thumb.jpg 
+OK 200    70485 cc=public, max-age=0, must-revalidate https://zhongheci.pages.dev/pages/data/patterns/pat_010_v2_thumb.jpg 

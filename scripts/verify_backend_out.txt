@@ -1,0 +1,13 @@
+warm: 200 49417 bytes
+cookies: __wb_rsc
+/api/version ERR <HTTPError 404: 'Not Found'>
+/api/patterns: 200 7373 bytes
+   v2 refs: 21
+   count: 24
+   no=7 patterns/pat_010_v2_thumb.jpg
+   no=11 patterns/pat_015_v2_thumb.jpg
+   no=18 patterns/pat_027_v2_thumb.jpg
+   no=21 patterns/pat_030_v2_thumb.jpg
+   no=22 patterns/pat_031_v2_thumb.jpg
+   no=23 patterns/pat_032_v2_thumb.jpg
+   no=24 patterns/pat_033_v2_thumb.jpg
