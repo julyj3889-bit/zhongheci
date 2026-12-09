@@ -95,23 +95,12 @@
       "ref": "patterns/pat_010_ref.jpg"
     },
     {
-      "no": 9,
-      "name": "抽象同心圆纹",
-      "category": "几何纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "双层同心圆结构，外层大圆内分布不规则的曲线、折线等装饰性线条，中心小圆内有简洁曲线勾勒，整体简约抽象，留白较多。",
-      "meaning": "圆满归一，和谐共生。",
-      "image": "patterns/pat_012_thumb.jpg",
-      "thumb": "patterns/pat_012_thumb.jpg",
-      "ref": "patterns/pat_012_ref.jpg"
-    },
-    {
       "no": 10,
-      "name": "人面花卉纹",
-      "category": "花卉纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "圆形边框内，核心为形态抽象的人面造型，五官以简洁线条勾勒，人面周围环绕风格化的多瓣花卉与叶片纹样，叶片线条富有动感，整体纹样紧凑，线条简练流畅。",
-      "meaning": "人丁兴旺，生生不息，和乐安康。",
+      "name": "凤鸟纹",
+      "category": "凤鸟纹",
+      "era": "宋代",
+      "feature": "圆形构图，双凤展翼相对，羽翎以密集排线表现，环以放射状羽纹，构图饱满。",
+      "meaning": "凤鸟为百鸟之王，象征祥瑞、太平、富贵与美好。寓意：“绶”谐音“寿”，盘长结代表无始无终。",
       "image": "patterns/pat_015_thumb.jpg",
       "thumb": "patterns/pat_015_thumb.jpg",
       "ref": "patterns/pat_015_ref.jpg"
@@ -183,39 +172,6 @@
       "ref": "patterns/pat_021_ref.jpg"
     },
     {
-      "no": 17,
-      "name": "三簇团花环形纹",
-      "category": "花卉纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "圆形轮廓，三簇团花搭配叶片呈环形错落排布，花叶层次分明，线条经过几何提炼，构图均衡舒展。",
-      "meaning": "繁花聚瑞，和美顺遂，生生不息。",
-      "image": "patterns/pat_022_thumb.jpg",
-      "thumb": "patterns/pat_022_thumb.jpg",
-      "ref": "patterns/pat_022_ref.jpg"
-    },
-    {
-      "no": 18,
-      "name": "云地瑞兽圆纹",
-      "category": "瑞兽纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "双层同心圆边框，中心为卷曲瑞兽造型，四周搭配形态多变的云纹，线条婉转流动，整体构图饱满大气。",
-      "meaning": "瑞兽护佑，云呈吉兆，驱邪纳祥。",
-      "image": "patterns/pat_023_thumb.jpg",
-      "thumb": "patterns/pat_023_thumb.jpg",
-      "ref": "patterns/pat_023_ref.jpg"
-    },
-    {
-      "no": 19,
-      "name": "缠枝婴戏花卉圆纹",
-      "category": "婴戏纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "圆形构图，三名婴童穿插于缠枝花卉之间，卷草与花叶分隔画面，人物造型简练活泼，疏密有致。",
-      "meaning": "多子多福，阖家兴旺，孩童康健。",
-      "image": "patterns/pat_024_thumb.jpg",
-      "thumb": "patterns/pat_024_thumb.jpg",
-      "ref": "patterns/pat_024_ref.jpg"
-    },
-    {
       "no": 20,
       "name": "缠枝莲荷圆纹",
       "category": "花卉纹",
@@ -227,23 +183,12 @@
       "ref": "patterns/pat_025_ref.jpg"
     },
     {
-      "no": 21,
-      "name": "几何边饰瑞兽圆纹",
-      "category": "瑞兽纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "圆形构图，外圈为三角几何连续边饰，内部为抽象化瑞兽纹样，线条棱角分明，几何感强烈。",
-      "meaning": "万象安定，守福辟邪，基业稳固。",
-      "image": "patterns/pat_026_thumb.jpg",
-      "thumb": "patterns/pat_026_thumb.jpg",
-      "ref": "patterns/pat_026_ref.jpg"
-    },
-    {
       "no": 22,
-      "name": "双凤衔花圆纹",
-      "category": "瑞兽纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "圆形边框，双凤相对环绕中心花卉，搭配方孔古钱纹样与卷草飘带，造型对称华丽。",
-      "meaning": "鸾凤和鸣，富贵吉祥，祥瑞临门。",
+      "name": "凤鸟衔绶纹",
+      "category": "凤鸟纹",
+      "era": "宋代",
+      "feature": "圆形构图，凤鸟衔绶带相对而舞，绶带卷曲成盘长结状，羽翼以细密排线表现。",
+      "meaning": "福寿绵长，吉庆连绵。",
       "image": "patterns/pat_027_thumb.jpg",
       "thumb": "patterns/pat_027_thumb.jpg",
       "ref": "patterns/pat_027_ref.jpg"
@@ -261,11 +206,11 @@
     },
     {
       "no": 24,
-      "name": "卷草花卉同心圆纹",
+      "name": "飞鸟穿花纹",
       "category": "几何纹",
       "era": "北宋晚期 — 南宋",
       "feature": "圆形瓷心构图，中心为花卉式圆心，外围卷草、枝蔓与叶状元素呈环形回旋排布，内外圈层次清楚，线条经几何化提炼后更简洁规整。",
-      "meaning": "卷草连绵寓意吉祥永续，花卉圆心寓意圆满和合，整体有生生不息、富贵相连的装饰寓意。",
+      "meaning": "生机勃勃，寓意“喜报春来”、“生活美满富足”。",
       "image": "patterns/pat_029_thumb.jpg",
       "thumb": "patterns/pat_029_thumb.jpg",
       "ref": "patterns/pat_029_ref.jpg"

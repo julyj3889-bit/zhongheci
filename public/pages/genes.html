@@ -129,10 +129,11 @@ button{font-family:inherit;cursor:pointer;}
     <div class="libbar">
       <input type="text" placeholder="搜索纹样名称 / 编号 / 年代" data-role="search">
       <button class="chip active" data-role="cat" data-cat="全部" title="展示全部纹样">全部</button>
-      <button class="chip" data-role="cat" data-cat="缠枝纹" title="纹样名称包含「缠枝」">缠枝纹</button>
       <button class="chip" data-role="cat" data-cat="摩羯纹" title="纹样名称包含「摩羯纹」">摩羯纹</button>
       <button class="chip" data-role="cat" data-cat="海水纹" title="纹样名称包含「海水纹」">海水纹</button>
       <button class="chip" data-role="cat" data-cat="婴戏纹" title="纹样名称包含「婴戏」">婴戏纹</button>
+      <button class="chip" data-role="cat" data-cat="缠枝纹" title="纹样名称包含「缠枝」">缠枝纹</button>
+      <button class="chip" data-role="cat" data-cat="凤鸟纹" title="纹样名称包含「凤鸟」">凤鸟纹</button>
     </div>
     <div class="grid" id="libGrid"></div>
   </div>
@@ -175,6 +176,7 @@ function matchCat(p, cat){
   if(cat==="摩羯纹") return (p.name||"").indexOf("摩羯纹") >= 0;
   if(cat==="海水纹") return (p.name||"").indexOf("海水纹") >= 0;
   if(cat==="婴戏纹") return (p.name||"").indexOf("婴戏") >= 0;
+  if(cat==="凤鸟纹") return (p.name||"").indexOf("凤鸟") >= 0;
   return (p.category||"") === cat;
 }
 
