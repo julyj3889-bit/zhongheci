@@ -171,7 +171,6 @@ function matchCat(p, cat){
      海水纹 → 纹样名称包含「海水纹」
      与搜索（名称/编号/年代）叠加生效 */
   if(cat==="全部") return true;
-  if(cat==="缠枝纹") return (p.name||"").indexOf("缠枝") >= 0;
   if(cat==="摩羯纹") return (p.name||"").indexOf("摩羯纹") >= 0;
   if(cat==="海水纹") return (p.name||"").indexOf("海水纹") >= 0;
   if(cat==="婴戏纹") return (p.name||"").indexOf("婴戏") >= 0;
