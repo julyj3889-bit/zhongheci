@@ -62,7 +62,7 @@
       "ref": "patterns/pat_007_ref.jpg"
     },
     {
-      "no": 8,
+      "no": 6,
       "name": "凤鸟纹",
       "category": "凤鸟纹",
       "era": "宋代",
@@ -73,7 +73,7 @@
       "ref": "patterns/pat_010_ref.jpg"
     },
     {
-      "no": 10,
+      "no": 7,
       "name": "飞鸟穿花纹",
       "category": "花卉纹",
       "era": "宋代",
@@ -84,7 +84,7 @@
       "ref": "patterns/pat_015_ref.jpg"
     },
     {
-      "no": 12,
+      "no": 8,
       "name": "花卉环纹",
       "category": "花卉纹",
       "era": "北宋晚期 — 南宋",
@@ -95,7 +95,7 @@
       "ref": "patterns/pat_017_ref.jpg"
     },
     {
-      "no": 13,
+      "no": 9,
       "name": "鱼莲纹",
       "category": "花卉纹",
       "era": "北宋晚期 — 南宋",
@@ -106,7 +106,7 @@
       "ref": "patterns/pat_018_ref.jpg"
     },
     {
-      "no": 14,
+      "no": 10,
       "name": "八瓣花卉同心圆纹",
       "category": "几何纹",
       "era": "北宋晚期 — 南宋",
@@ -117,7 +117,7 @@
       "ref": "patterns/pat_019_ref.jpg"
     },
     {
-      "no": 15,
+      "no": 11,
       "name": "卷草花卉团状纹",
       "category": "花卉纹",
       "era": "北宋晚期 — 南宋",
@@ -128,7 +128,7 @@
       "ref": "patterns/pat_020_ref.jpg"
     },
     {
-      "no": 16,
+      "no": 12,
       "name": "瓷片式折枝花叶纹",
       "category": "花卉纹",
       "era": "北宋晚期 — 南宋",
@@ -139,7 +139,7 @@
       "ref": "patterns/pat_021_ref.jpg"
     },
     {
-      "no": 20,
+      "no": 13,
       "name": "缠枝莲荷圆纹",
       "category": "花卉纹",
       "era": "北宋晚期 — 南宋",
@@ -150,7 +150,7 @@
       "ref": "patterns/pat_025_ref.jpg"
     },
     {
-      "no": 22,
+      "no": 14,
       "name": "凤鸟衔绶纹",
       "category": "凤鸟纹",
       "era": "宋代",
@@ -161,7 +161,7 @@
       "ref": "patterns/pat_027_ref.jpg"
     },
     {
-      "no": 24,
+      "no": 15,
       "name": "飞鸟穿花纹",
       "category": "几何纹",
       "era": "北宋晚期 — 南宋",
@@ -172,7 +172,7 @@
       "ref": "patterns/pat_029_ref.jpg"
     },
     {
-      "no": 30,
+      "no": 16,
       "name": "摩羯纹",
       "category": "摩羯纹",
       "era": "北宋晚期 — 南宋",
@@ -183,7 +183,7 @@
       "ref": "patterns/pat_030_ref.jpg"
     },
     {
-      "no": 31,
+      "no": 17,
       "name": "摩羯纹",
       "category": "摩羯纹",
       "era": "北宋晚期 — 南宋",
@@ -194,7 +194,7 @@
       "ref": "patterns/pat_031_ref.jpg"
     },
     {
-      "no": 32,
+      "no": 18,
       "name": "海水纹",
       "category": "海水纹",
       "era": "北宋晚期 — 南宋",
@@ -203,6 +203,17 @@
       "image": "patterns/pat_032_thumb.jpg",
       "thumb": "patterns/pat_032_thumb.jpg",
       "ref": "patterns/pat_032_ref.jpg"
+    },
+    {
+      "name": "婴戏纹",
+      "category": "婴戏纹",
+      "era": "北宋后期",
+      "feature": "圆形构图，团花与卷草分层环绕，童子形象点缀其间，线条细密流畅。",
+      "meaning": "童子形象寓多子多孙、子孙昌盛、生活安乐。",
+      "image": "patterns/pat_033_thumb.jpg",
+      "thumb": "patterns/pat_033_thumb.jpg",
+      "ref": "patterns/pat_033_ref.jpg",
+      "no": 19
     }
   ]
 }
