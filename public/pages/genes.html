@@ -156,7 +156,7 @@ const st = { query:"", cat:"全部", view:"grid" };
 function escapeHtml(s){
   return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function imgUrl(p){ const u = p.image || p.thumb || ""; return u ? u + (u.indexOf("?")<0 ? "?v=20261209f" : "") : ""; }
+function imgUrl(p){ const u = p.image || p.thumb || ""; return u ? u + (u.indexOf("?")<0 ? "?v=20261209g" : "") : ""; }
 function catClass(c){ return (c==="标本"||c==="效果图") ? "" : "purple"; }
 function toast(msg){
   const old=document.querySelector(".toast"); if(old) old.remove();
@@ -247,7 +247,7 @@ function renderDate(){
 /* ==================== 基因库 ==================== */
 async function load(){
   renderDate();
-  const db = await fetch("data/patterns.json?v=20261209f",{cache:"no-store"}).then(r=>r.json());
+  const db = await fetch("data/patterns.json?v=20261209g",{cache:"no-store"}).then(r=>r.json());
   PATTERNS = db.patterns || [];
   render();
 }
@@ -268,7 +268,7 @@ function cardHTML(p){
   const sel = selected && selected.no === p.no;
   return `<div class="card${sel?' sel':''}" data-no="${p.no}">
     <div class="thumb">
-      <img src="${imgUrl(p)}" alt="${escapeHtml(p.name)}" loading="lazy">
+      <img src="${imgUrl(p)}" alt="${escapeHtml(p.name)}">
       <div class="cat-tag ${catClass(p.category)}">${escapeHtml(p.category||'纹样')}</div>
       ${sel?'<div class="sel-badge">已选</div>':''}
     </div>
