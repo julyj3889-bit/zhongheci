@@ -8,11 +8,11 @@
   "patterns": [
     {
       "no": 1,
-      "name": "缠枝玫瑰纹",
-      "category": "花卉纹",
+      "name": "摩羯纹",
+      "category": "摩羯纹",
       "era": "北宋晚期 — 南宋",
-      "feature": "圆形构图，中心为抽象化玫瑰花卉，花瓣以疏密排线和流畅曲线表现，外围环绕编织纹边框，线条粗细变化丰富。",
-      "meaning": "繁荣兴盛，美好圆满。",
+      "feature": "圆形构图，中心饰团花，摩羯展翼卷尾盘绕其间，外围编织纹边框，线条粗细变化丰富。",
+      "meaning": "祥瑞、护佑、生生不息，也有水运顺遂的含义；在宋代佛教背景下，也带有佛教吉祥寓意。",
       "image": "patterns/pat_001_thumb.jpg",
       "thumb": "patterns/pat_001_thumb.jpg",
       "ref": "patterns/pat_001_ref.jpg"
@@ -269,6 +269,39 @@
       "image": "patterns/pat_029_thumb.jpg",
       "thumb": "patterns/pat_029_thumb.jpg",
       "ref": "patterns/pat_029_ref.jpg"
+    },
+    {
+      "no": 30,
+      "name": "摩羯纹",
+      "category": "摩羯纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "圆形构图，摩羯偃卧环抱莲叶团花，周饰水波纹地纹，双点鱼眼点睛，线条流畅。",
+      "meaning": "祥瑞、护佑、生生不息，也有水运顺遂的含义；在宋代佛教背景下，也带有佛教吉祥寓意。",
+      "image": "patterns/pat_030_thumb.jpg",
+      "thumb": "patterns/pat_030_thumb.jpg",
+      "ref": "patterns/pat_030_ref.jpg"
+    },
+    {
+      "no": 31,
+      "name": "摩羯纹",
+      "category": "摩羯纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "满密构图，摩羯环抱八瓣团花居中，外围两层水波纹边框，排线细密均匀。",
+      "meaning": "祥瑞、护佑、生生不息，也有水运顺遂的含义；在宋代佛教背景下，也带有佛教吉祥寓意。",
+      "image": "patterns/pat_031_thumb.jpg",
+      "thumb": "patterns/pat_031_thumb.jpg",
+      "ref": "patterns/pat_031_ref.jpg"
+    },
+    {
+      "no": 32,
+      "name": "海水纹",
+      "category": "海水纹",
+      "era": "北宋晚期 — 南宋",
+      "feature": "满铺同心圆弧形海浪纹，浪头卷曲成旋涡状，层层叠压排布，装饰性极强。",
+      "meaning": "财源如海、生生不息。",
+      "image": "patterns/pat_032_thumb.jpg",
+      "thumb": "patterns/pat_032_thumb.jpg",
+      "ref": "patterns/pat_032_ref.jpg"
     }
   ]
 }
