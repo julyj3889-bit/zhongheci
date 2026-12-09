@@ -156,7 +156,7 @@ const st = { query:"", cat:"全部", view:"grid" };
 function escapeHtml(s){
   return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function imgUrl(p){ return p.image || p.thumb || ""; }
+function imgUrl(p){ const u = p.image || p.thumb || ""; return u ? u + (u.indexOf("?")<0 ? "?v=20261209f" : "") : ""; }
 function catClass(c){ return (c==="标本"||c==="效果图") ? "" : "purple"; }
 function toast(msg){
   const old=document.querySelector(".toast"); if(old) old.remove();
@@ -247,7 +247,7 @@ function renderDate(){
 /* ==================== 基因库 ==================== */
 async function load(){
   renderDate();
-  const db = await fetch("data/patterns.json").then(r=>r.json());
+  const db = await fetch("data/patterns.json?v=20261209f",{cache:"no-store"}).then(r=>r.json());
   PATTERNS = db.patterns || [];
   render();
 }
