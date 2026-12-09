@@ -62,59 +62,26 @@
       "ref": "patterns/pat_007_ref.jpg"
     },
     {
-      "no": 6,
-      "name": "八瓣花卉纹",
-      "category": "花卉纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "中心为八瓣花卉，外围环绕对称卷草纹与羽翼状纹饰，带古典浮雕质感，被双层同心圆框定，纯白背景。",
-      "meaning": "圆满吉祥，祥瑞护佑。",
-      "image": "patterns/pat_008_thumb.jpg",
-      "thumb": "patterns/pat_008_thumb.jpg",
-      "ref": "patterns/pat_008_ref.jpg"
-    },
-    {
-      "no": 7,
-      "name": "回纹缠枝花卉纹",
-      "category": "几何纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "三层结构：外圈环绕连续卷云回纹装饰带，中间为花卉卷草与抽象几何融合的主体纹样，中心圆核内嵌套卷曲花纹，整体对称。",
-      "meaning": "富贵不断头，生生不息。",
-      "image": "patterns/pat_009_thumb.jpg",
-      "thumb": "patterns/pat_009_thumb.jpg",
-      "ref": "patterns/pat_009_ref.jpg"
-    },
-    {
       "no": 8,
-      "name": "涡旋放射纹",
-      "category": "几何纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "多层同心圆嵌套结构，中心为交织缠绕的曲线涡旋，向外辐射出长短不一的平行线纹，线条疏密有致，整体呈涡旋放射状，简约抽象，线条带有手绘感。",
-      "meaning": "生生不息，万物生长，绵延永恒。",
+      "name": "凤鸟纹",
+      "category": "凤鸟纹",
+      "era": "宋代",
+      "feature": "圆形构图，凤鸟展翼，羽翎以密集排线呈放射状铺展，构图饱满。",
+      "meaning": "凤鸟为百鸟之王，象征祥瑞、太平、富贵与美好。寓意：“绶”谐音“寿”，盘长结代表无始无终。",
       "image": "patterns/pat_010_thumb.jpg",
       "thumb": "patterns/pat_010_thumb.jpg",
       "ref": "patterns/pat_010_ref.jpg"
     },
     {
       "no": 10,
-      "name": "凤鸟纹",
-      "category": "凤鸟纹",
+      "name": "飞鸟穿花纹",
+      "category": "花卉纹",
       "era": "宋代",
       "feature": "圆形构图，双凤展翼相对，羽翎以密集排线表现，环以放射状羽纹，构图饱满。",
-      "meaning": "凤鸟为百鸟之王，象征祥瑞、太平、富贵与美好。寓意：“绶”谐音“寿”，盘长结代表无始无终。",
+      "meaning": "生机勃勃，寓意“喜报春来”、“生活美满富足”。",
       "image": "patterns/pat_015_thumb.jpg",
       "thumb": "patterns/pat_015_thumb.jpg",
       "ref": "patterns/pat_015_ref.jpg"
-    },
-    {
-      "no": 11,
-      "name": "山石纹",
-      "category": "几何纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "圆形构图内，以线条与排线阴影刻画抽象的山石地貌形态，线条疏密交错表现岩石纹理与立体感，整体风格偏素描速写，装饰性强。",
-      "meaning": "坚如磐石，基业长青，稳固吉祥。",
-      "image": "patterns/pat_016_thumb.jpg",
-      "thumb": "patterns/pat_016_thumb.jpg",
-      "ref": "patterns/pat_016_ref.jpg"
     },
     {
       "no": 12,
@@ -192,17 +159,6 @@
       "image": "patterns/pat_027_thumb.jpg",
       "thumb": "patterns/pat_027_thumb.jpg",
       "ref": "patterns/pat_027_ref.jpg"
-    },
-    {
-      "no": 23,
-      "name": "卷草游鱼同心圆纹",
-      "category": "几何纹",
-      "era": "北宋晚期 — 南宋",
-      "feature": "同心圆结构，中心为团花，主体游鱼环绕花心，外圈由连续扭绳状卷草构成环形边框，线条回旋流畅。",
-      "meaning": "连年有余，富足圆满，万事顺遂。",
-      "image": "patterns/pat_028_thumb.jpg",
-      "thumb": "patterns/pat_028_thumb.jpg",
-      "ref": "patterns/pat_028_ref.jpg"
     },
     {
       "no": 24,
