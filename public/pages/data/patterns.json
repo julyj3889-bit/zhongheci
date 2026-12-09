@@ -1,9 +1,9 @@
 {
   "meta": {
     "name": "中和窑古瓷纹样基因库",
-    "version": "3.1.0",
-    "updated": "2026-10-12",
-    "note": "按《纹样基因.doc》最终版重建：删除菊花卷草纹，修正纹样18名称为三簇团花环形纹，共24条独立纹样。"
+    "version": "3.2.0",
+    "updated": "2026-12-09",
+    "note": "新增宋代纹样5条：锦地折枝花纹/莲池鹭鸶纹/珍珠地缠枝花纹/折枝花卉纹/菊瓣纹。"
   },
   "patterns": [
     {
@@ -203,6 +203,61 @@
       "image": "patterns/pat_042_thumb.jpg",
       "thumb": "patterns/pat_042_thumb.jpg",
       "ref": "patterns/pat_042_ref.jpg"
+    },
+    {
+      "no": 19,
+      "name": "锦地折枝花纹",
+      "category": "花卉纹",
+      "era": "宋代",
+      "feature": "以菱形锦纹铺地，中心为一朵团菊，周围环绕折枝花叶。",
+      "meaning": "锦地象征富贵连绵，折枝花寓意“花开富贵”；中心团菊则代表团圆美满、长寿安康。",
+      "image": "patterns/pat_044_thumb.jpg",
+      "thumb": "patterns/pat_044_thumb.jpg",
+      "ref": "patterns/pat_044_ref.jpg"
+    },
+    {
+      "no": 20,
+      "name": "莲池鹭鸶纹",
+      "category": "禽鸟纹",
+      "era": "宋代",
+      "feature": "中心六瓣小花，主纹为莲池鹭鸶（莲花、莲蓬、莲叶与鹭鸶），边缘饰回纹。",
+      "meaning": "莲象征高洁，鹭鸶谐音“一路”，组合起来寓意“一路连科”（科举顺遂），回纹则代表福寿绵长。",
+      "image": "patterns/pat_045_thumb.jpg",
+      "thumb": "patterns/pat_045_thumb.jpg",
+      "ref": "patterns/pat_045_ref.jpg"
+    },
+    {
+      "no": 21,
+      "name": "珍珠地缠枝花纹",
+      "category": "花卉纹",
+      "era": "宋代",
+      "feature": "以密集的珍珠状小圆圈铺地，上饰缠枝花卉。",
+      "meaning": "缠枝藤蔓连绵不断，珍珠地寓意圆满，整体象征“生生不息、富贵不断头”。",
+      "image": "patterns/pat_046_thumb.jpg",
+      "thumb": "patterns/pat_046_thumb.jpg",
+      "ref": "patterns/pat_046_ref.jpg"
+    },
+    {
+      "no": 22,
+      "name": "折枝花卉纹",
+      "category": "花卉纹",
+      "era": "宋代",
+      "feature": "碗心三朵盛开的折枝花卉（似牡丹或菊）。",
+      "meaning": "三朵花常暗合“三多”（多福、多寿、多子），折枝牡丹则直接象征富贵吉祥。",
+      "image": "patterns/pat_047_thumb.jpg",
+      "thumb": "patterns/pat_047_thumb.jpg",
+      "ref": "patterns/pat_047_ref.jpg"
+    },
+    {
+      "no": 23,
+      "name": "菊瓣纹",
+      "category": "花卉纹",
+      "era": "宋代",
+      "feature": "以菊花花瓣为纹样主体，花瓣层叠环绕排列，线条流畅细腻。",
+      "meaning": "菊花在宋代象征隐逸高洁、长寿。",
+      "image": "patterns/pat_048_thumb.jpg",
+      "thumb": "patterns/pat_048_thumb.jpg",
+      "ref": "patterns/pat_048_ref.jpg"
     }
   ]
 }

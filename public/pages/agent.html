@@ -408,17 +408,8 @@ select#productSel{
       <div id="sub-design">
         <div class="panel-grid">
 
-          <!-- 左列：模型 + 器型 + 基因参考图 + 生成提示词 + 开始生成 -->
+          <!-- 左列：器型 + 基因参考图 + 生成提示词 + 开始生成（模型固定豆包 Seedream 5.5） -->
           <div class="panel-left">
-            <div class="dbox refsel">
-              <div class="dbox-title">模型（最多可挑一个）</div>
-              <div class="ref-select-wrap">
-                <select id="modelSel" class="ref-select">
-                  <option value="doubao-seedream-5-5-261028" selected>豆包 Seedream 5.5（推荐）</option>
-                </select>
-              </div>
-            </div>
-
             <div class="dbox refsel">
               <div class="dbox-title">器型（最多可选一个）</div>
               <div class="ref-select-wrap">
@@ -803,16 +794,22 @@ function updateRefArea(){
   updateGenBtn();
 }
 
-/* 基因参考图器型单选 */
-/* 纹样生成助手规则：
-   1. 读取下拉选择框选中的器物名称作为【品类】；
-   2. 未选择任何器物时，【品类】默认值为：茶壶茶杯瓷器套装；
-   3. 按固定模板生成提示词并填入提示词输入框（可再手动修改）：
-      生成一件青白色的东南亚风格的{品类}，雅致的文创产品，让纹样自然融入产品 */
-const PROMPT_TEMPLATE = "生成一件青白色的东南亚风格的{品类}，雅致的文创产品，让纹样自然融入产品";
-const DEFAULT_PRODUCT = "茶壶茶杯瓷器套装";
+/* 基因参考图器型单选 —— 提示词按《藤县中和窑青白瓷 WorkBuddy 配置文档》强化 */
+/* 拼接规则：公共基础前缀 + 器型专属描述 + 公共基础后缀
+   核心约定：器型本体为干净素坯，不带任何刻花/浮雕/花口/莲瓣造型；
+   基因纹样沿外壁完整环绕一周、首尾衔接、浅暗刻融入釉面。 */
+const ZH_BASE_PREFIX = "类玉质感的藤县中和窑青白瓷";
+const ZH_BASE_SUFFIX = "，影青釉温润通透，釉色淡雅匀净，器型圆润流畅、雅致端庄，海上丝路东南亚异域风情；基因纹样沿着器物外壁完整环绕、首尾衔接，贴合曲面，浅暗刻纹自然融入釉面，产品静物摄影，棚拍柔光，深色纯色背景，高清写实，干净高级，文创陶瓷";
+const ZH_TYPE_MAP = {
+  "茶盏": "圆口茶盏，口沿规整正圆，盏腹微弧，矮圈足，器身素面，无花口、无瓣状起伏、无自带雕刻造型",
+  "茶杯": "圆口茶盏，口沿规整正圆，盏腹微弧，矮圈足，器身素面，无花口、无瓣状起伏、无自带雕刻造型",
+  "笠盏": "斗笠盖碗，碗身舒展撇口，斜壁斗笠状，器身素面，无自带雕刻造型",
+  "执壶": "执壶，端庄圆腹，短直流，弧形执柄，比例协调，器身素面，无自带雕刻造型"
+};
+const DEFAULT_TYPE = "茶盏";
 function buildPrompt(category){
-  return PROMPT_TEMPLATE.replace("{品类}", category || DEFAULT_PRODUCT);
+  const c = category || DEFAULT_TYPE;
+  return ZH_BASE_PREFIX + (ZH_TYPE_MAP[c] || ZH_TYPE_MAP[DEFAULT_TYPE]) + ZH_BASE_SUFFIX;
 }
 function applyPromptTemplate(){
   const ta = document.getElementById("promptInput");
@@ -1022,7 +1019,7 @@ document.getElementById("genBtn").onclick = async function(){
   try{
     const res = await postJSON("/api/generate", {
       patternNo: p.no, keywords: kw, product, mode, styles, refType: state.refType || "",
-      model: (document.getElementById("modelSel")||{}).value || ""
+      model: "doubao-seedream-5-5-261028"
     });
     if(res.error){ throw new Error(res.error); }
     const t = await pollTaskWithTimeout(res.taskId);
